@@ -91,7 +91,6 @@
     pres: { label: 'El gato está cerca de la casa', draw: function () { return ground(140) + house(34, 140, 78) + cat(142, 140, 0.8, true) + arrow(140, 118, 152, 'cerca'); } },
     loin: { label: 'El gato está lejos de la casa', draw: function () { return ground(140) + house(10, 140, 58) + cat(212, 140, 0.6, true) + arrow(196, 74, 154, 'lejos'); } },
     'en-face': { label: 'El gato está enfrente del colegio, al otro lado de la calle', draw: function () { return ground(140) + school(14, 140, 84) + '<rect x="114" y="140" width="40" height="30" fill="#9aa0a8"/><line x1="134" y1="142" x2="134" y2="170" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/><rect x="114" y="132" width="40" height="8" fill="#9aa0a8"/>' + cat(196, 140, 0.8, true); } },
-    milieu: { label: 'El gato está en medio de la plaza', draw: function () { return ground(140) + tree(22, 140, 0.9) + tree(52, 146, 0.8) + tree(188, 146, 0.8) + tree(218, 140, 0.9) + '<ellipse cx="120" cy="146" rx="40" ry="9" fill="none" stroke="#2d5ea8" stroke-width="3" stroke-dasharray="6 5"/>' + cat(118, 144, 0.8); } },
     gauche: { label: 'El gato está a la izquierda de la caja (tu izquierda)', draw: function () { return ground(140) + box(124, 140, 76, 52) + cat(62, 140, 0.8) + arrow(118, 26, 156, '⬅ izquierda'); } },
     droite: { label: 'El gato está a la derecha de la caja (tu derecha)', draw: function () { return ground(140) + box(40, 140, 76, 52) + cat(176, 140, 0.8, true) + arrow(122, 214, 156, 'derecha ➡'); } }
   };

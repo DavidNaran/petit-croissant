@@ -26,7 +26,7 @@
     flash(['derriere', 'pres', 'loin'], 'Derrière, près…', 'Tres más: derrière, près de y loin de.'),
     card('contractions', 'au, du…', 'Ahora un truco importante: au, aux, du y des.'),
     card('a-a', 'a o à', 'a o à: el error más típico del examen. Con un truco se acaba.'),
-    flash(['en-face', 'milieu', 'gauche', 'droite'], 'En face, à gauche…', 'Las últimas: en face de, au milieu de, à gauche de y à droite de.'),
+    flash(['en-face', 'gauche', 'droite'], 'En face, à gauche…', 'Las últimas: en face de, à gauche de y à droite de.'),
     card('villes', 'Ciudades y países', 'Ciudades y países: à Paris, en France, au Portugal.'),
     nb('preps', 2, 'Escribir preposiciones', 'Subimos de nivel: ahora escribes tú, con ayuda.'),
     card('expressions', 'J\'ai faim…', 'Expresiones con avoir: tengo hambre, tengo frío, tengo once años.'),

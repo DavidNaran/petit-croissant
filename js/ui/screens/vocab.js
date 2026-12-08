@@ -1,6 +1,6 @@
 /* vocab.js — Fichas de preposiciones: una por preposición, siempre con su MISMA escena,
    audio normal y lento, frase de ejemplo y "Escucha y repite".
-   #/vocab            → las 13 fichas
+   #/vocab            → todas las fichas
    #/vocab/<id>       → una ficha
    #/flash/<a.b.c>    → fichas de un grupo, una por pantalla, con un "¿Lo has pillado?" de un toque */
 (function (PC) {
@@ -10,7 +10,7 @@
   function statusPill(id) { var s = STATUS[PC.srs.status(id)]; return h('span', { class: 'badge-pill ' + s[0] }, s[1]); }
 
   /* Quiz de un toque: ¿cuál es el dibujo de «sur»? (con una escena que NO se parece a la vista) */
-  var CONTRAST = { sur: 'dans', sous: 'entre', dans: 'a-cote', devant: 'loin', derriere: 'pres', entre: 'sur', 'a-cote': 'sous', pres: 'dans', loin: 'sur', 'en-face': 'sous', milieu: 'dans', gauche: 'sur', droite: 'sous' };
+  var CONTRAST = { sur: 'dans', sous: 'entre', dans: 'a-cote', devant: 'loin', derriere: 'pres', entre: 'sur', 'a-cote': 'sous', pres: 'dans', loin: 'sur', 'en-face': 'sous', gauche: 'sur', droite: 'sous' };
 
   function repeatButton(text) {
     var msg = h('p', { class: 'repeat-now', 'aria-live': 'polite' });

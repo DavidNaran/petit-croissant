@@ -17,7 +17,7 @@ Funciona sin conexión (PWA), sin cuentas y sin enviar datos a ningún sitio: to
 | Parte | Contenido |
 |---|---|
 | Sesión con Coco | Bloque principal (el siguiente paso del camino) → repaso rápido → cierre con un dulce para la vitrina. Duración 6, 10 o 15 min. |
-| Fichas | 13 preposiciones, cada una con **siempre la misma escena**, audio normal y lento, frase de ejemplo y «Escucha y repite». |
+| Fichas | 12 preposiciones, cada una con **siempre la misma escena**, audio normal y lento, frase de ejemplo y «Escucha y repite». |
 | Gramática | 10 fichas en 4 pasos (explicación, ejemplos, errores y truco, práctica) con un «¿Lo has pillado?» en cada paso. |
 | Cuaderno | ≈ 210 ejercicios en 3 niveles: preposiciones, avoir, construir frases y mezcla. |
 | Exámenes | 5 simulacros de 20 preguntas en 6 partes, en modo entrenamiento o real (sin reloj, en dos partes con descanso). |
@@ -43,7 +43,7 @@ index.html · sw.js · manifest.webmanifest
 css/      tokens.css (colores y accesibilidad) · app.css · exercises.css
 js/core   store (localStorage) · timer · router · app
 js/a11y   settings (letra, fondo, voz, sesión, concentración) · speech (voz francesa)
-js/art    art.js (Coco y las 13 escenas en SVG)
+js/art    art.js (Coco y las escenas en SVG)
 js/content lexicon · grammar-cards · bank-preps · bank-avoir · bank-sentences · bank-mixed · exams · index
 js/engine normalize · diff · checker · srs · picker · feedback · rewards
 js/exercises renderers.js (choice, listen-choice, truefalse, gap, order, match, scene-pick)

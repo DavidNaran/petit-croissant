@@ -24,7 +24,7 @@
       explain: [
         'Las <b>prépositions de lieu</b> dicen <b>dónde está</b> algo.',
         'Se usan así: <b>quién + est + preposición + lugar</b>.',
-        'Algunas terminan en <b>de</b>: à côté de, près de, loin de, en face de, au milieu de, à gauche de, à droite de.'
+        'Algunas terminan en <b>de</b>: à côté de, près de, loin de, en face de, à gauche de, à droite de.'
       ],
       scheme: [[{ t: 'Le chat', k: 'subj', s: 'quién' }, { t: 'est', k: 'verb', s: 'está' }, { t: 'sous', k: 'prep', s: 'dónde' }, { t: 'la table', k: 'other', s: 'lugar' }],
                [{ t: 'Le sac', k: 'subj', s: 'quién' }, { t: 'est', k: 'verb', s: 'está' }, { t: 'à côté de', k: 'prep', s: 'dónde (un bloque)' }, { t: 'la porte', k: 'other', s: 'lugar' }]],

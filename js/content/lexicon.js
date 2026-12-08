@@ -16,7 +16,6 @@
     { id: 'pres', fr: 'près de', es: 'cerca de', de: true, ref: 'maison', icon: '📍' },
     { id: 'loin', fr: 'loin de', es: 'lejos de', de: true, ref: 'maison', icon: '🔭' },
     { id: 'en-face', fr: 'en face de', es: 'enfrente de', de: true, ref: 'ecole', icon: '🪞' },
-    { id: 'milieu', fr: 'au milieu de', es: 'en medio de', de: true, ref: 'place', icon: '🎯' },
     { id: 'gauche', fr: 'à gauche de', es: 'a la izquierda de', de: true, ref: 'boite', icon: '⬅️' },
     { id: 'droite', fr: 'à droite de', es: 'a la derecha de', de: true, ref: 'boite', icon: '➡️' }
   ];
@@ -85,7 +84,7 @@
   /** Solo la parte que contrae: du / de la / de l' / des */
   function deArt(n) { return { m: 'du', f: 'de la', v: "de l'", pl: 'des' }[n.g]; }
   function aArt(n) { return { m: 'au', f: 'à la', v: "à l'", pl: 'aux' }[n.g]; }
-  /** Preposición + sustantivo: "sur la table", "à côté du lit", "au milieu de la place" */
+  /** Preposición + sustantivo: "sur la table", "à côté du lit", "en face de l'école" */
   function place(p, n) {
     if (typeof p === 'string') p = prep(p);
     if (typeof n === 'string') n = noun(n);
@@ -105,7 +104,7 @@
     /** Frase fija de la escena de cada preposición. */
     sceneSentence: function (id) { var p = prep(id); return 'Le chat est ' + place(p, noun(p.ref)) + '.'; }
   };
-  /** Compatibilidad: la lista "vocab" de la app son las 13 preposiciones (fichas con escena). */
+  /** Compatibilidad: la lista "vocab" de la app son las 12 preposiciones (fichas con escena). */
   PC.vocab = {
     list: PREPS, ids: PREPS.map(function (p) { return p.id; }),
     get: function (id) { return prep(id) || null; }

@@ -1,4 +1,4 @@
-/* progress.js — "Mi progreso": la vitrina de dulces, las 13 preposiciones, la gramática y las insignias.
+/* progress.js — "Mi progreso": la vitrina de dulces, las preposiciones, la gramática y las insignias.
    Todo en positivo: lo conseguido se ve; lo pendiente se llama "en camino" o "nueva". */
 (function (PC) {
   'use strict';
@@ -37,7 +37,7 @@
     });
     main.appendChild(h('div', { class: 'card stack', style: { marginTop: '14px' } },
       h('h2', null, '📍 Preposiciones dominadas'),
-      PC.ui.progressBar(mastered, 13, 'Preposiciones dominadas', mastered + ' de 13'),
+      PC.ui.progressBar(mastered, PC.lex.PREPS.length, 'Preposiciones dominadas', mastered + ' de ' + PC.lex.PREPS.length),
       h('p', { class: 'small muted' }, 'Una preposición está dominada cuando la reconoces en el dibujo y la escribes bien en dos sesiones distintas.'),
       g));
 

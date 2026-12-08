@@ -22,20 +22,20 @@
   /* ---------- Nivel 1 · ¿Dónde está? (escena + elegir) ---------- */
   var L1D = { sur: ['dans', 'entre'], sous: ['à côté de', 'derrière'], dans: ['sur', 'entre'], devant: ['sous', 'loin de'],
     derriere: ['sur', 'à côté de'], entre: ['sous', 'dans'], 'a-cote': ['sous', 'entre'], pres: ['sur', 'dans'],
-    loin: ['sous', 'entre'], 'en-face': ['sous', 'dans'], milieu: ['sur', 'derrière'], gauche: ['sous', 'dans'], droite: ['sur', 'entre'] };
+    loin: ['sous', 'entre'], 'en-face': ['sous', 'dans'], gauche: ['sous', 'dans'], droite: ['sur', 'entre'] };
   L.PREPS.forEach(function (p) {
     add({ level: 1, type: 'choice', scene: p.id, instr: '¿Dónde está el gato? Elige.', prompt: scenePrompt(p.id), options: [p.fr].concat(L1D[p.id]), answer: p.fr,
       explain: sceneExplain(p.id), hint: p.fr + ' = ' + p.es + '. Mira el dibujo.', tags: [p.id, 'lieu'] });
   });
 
   /* ---------- Nivel 1 · Lee y toca la escena (3 dibujos) ---------- */
-  [['sur', ['dans', 'entre']], ['sous', ['a-cote', 'loin']], ['dans', ['sur', 'gauche']], ['entre', ['dans', 'pres']], ['a-cote', ['sous', 'milieu']], ['loin', ['dans', 'sur']]].forEach(function (r) {
+  [['sur', ['dans', 'entre']], ['sous', ['a-cote', 'loin']], ['dans', ['sur', 'gauche']], ['entre', ['dans', 'pres']], ['a-cote', ['sous', 'loin']], ['loin', ['dans', 'sur']]].forEach(function (r) {
     add({ level: 1, type: 'scene-pick', prompt: L.sceneSentence(r[0]), options: [r[0]].concat(r[1]), answer: r[0],
       explain: sceneExplain(r[0]), hint: L.prep(r[0]).fr + ' = ' + L.prep(r[0]).es + '.', tags: [r[0], 'lieu'] });
   });
 
   /* ---------- Nivel 1 · Significado ---------- */
-  [['sous', ['al lado de', 'lejos de']], ['derriere', ['encima de', 'entre']], ['pres', ['debajo de', 'dentro de']], ['en-face', ['debajo de', 'encima de']], ['milieu', ['detrás de', 'encima de']]].forEach(function (r) {
+  [['sous', ['al lado de', 'lejos de']], ['derriere', ['encima de', 'entre']], ['pres', ['debajo de', 'dentro de']], ['en-face', ['debajo de', 'encima de']], ['loin', ['debajo de', 'dentro de']]].forEach(function (r) {
     var p = L.prep(r[0]);
     add({ level: 1, type: 'choice', ck: 'comprehension', prompt: '¿Qué significa «' + p.fr + '»?', options: [p.es].concat(r[1]), answer: p.es,
       explain: p.fr + ' = ' + p.es + '.', hint: 'Piensa en su dibujo.', tags: [p.id, 'lieu'] });
@@ -58,7 +58,7 @@
   /* ---------- Nivel 2 · Escena + escribir con banco (comparaciones) ---------- */
   var L2B = { sur: ['sur', 'sous'], sous: ['sous', 'sur'], dans: ['dans', 'devant'], devant: ['devant', 'derrière'], derriere: ['derrière', 'devant'],
     entre: ['entre', 'dans'], 'a-cote': ['à côté de', 'en face de'], pres: ['près de', 'loin de'], loin: ['loin de', 'près de'],
-    'en-face': ['en face de', 'à côté de'], milieu: ['au milieu de', 'à côté de'], gauche: ['à gauche de', 'à droite de'], droite: ['à droite de', 'à gauche de'] };
+    'en-face': ['en face de', 'à côté de'], gauche: ['à gauche de', 'à droite de'], droite: ['à droite de', 'à gauche de'] };
   var CMP = { sur: 'sur = encima · sous = debajo (s-OU-s, la «ou» es el agujero de abajo).', sous: 'sous = debajo · sur = encima.', dans: 'dans = dentro · devant = delante.',
     devant: 'devant = delante (más cerca de ti) · derrière = detrás.', derriere: 'derrière = detrás (más lejos de ti) · devant = delante.', gauche: 'Tu izquierda: la mano con la que haces una L con el pulgar y el índice.', droite: 'Tu derecha: la otra mano, no la de la L.' };
   L.PREPS.forEach(function (p) {
@@ -91,7 +91,7 @@
   });
 
   /* ---------- Nivel 3 · Escribir sin ayuda ---------- */
-  ['sous', 'derriere', 'entre', 'pres', 'en-face', 'milieu', 'gauche'].forEach(function (id) {
+  ['sous', 'derriere', 'entre', 'pres', 'en-face', 'droite', 'gauche'].forEach(function (id) {
     var p = L.prep(id);
     add({ level: 3, type: 'gap', scene: id, instr: 'Mira el dibujo y escribe dónde está.', prompt: scenePrompt(id), answer: p.fr,
       explain: sceneExplain(id), hint: 'Empieza por «' + p.fr.split(' ')[0] + '».', tags: [id, 'lieu'] });

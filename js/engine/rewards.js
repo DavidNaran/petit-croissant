@@ -17,7 +17,7 @@
     { id: 'brave', icon: '🦁', name: 'Valiente', desc: 'Corregir 10 respuestas después de equivocarte.', test: function (d) { return d.stats.fixedAfterError >= 10; } },
     { id: 'days2', icon: '📅', name: 'Vuelvo otro día', desc: 'Practicar 2 días distintos.', test: function (d) { return studyDays(d) >= 2; } },
     { id: 'days5', icon: '🗓️', name: 'Constancia', desc: 'Practicar 5 días distintos.', test: function (d) { return studyDays(d) >= 5; } },
-    { id: 'explorer', icon: '🧭', name: 'Exploradora', desc: 'Abrir las 13 fichas de preposiciones.', test: function (d) { return Object.keys(d.stats.vocabVisited || {}).length >= 13; } },
+    { id: 'explorer', icon: '🧭', name: 'Exploradora', desc: 'Abrir todas las fichas de preposiciones.', test: function (d) { return PC.lex.PREPS.every(function (p) { return (d.stats.vocabVisited || {})[p.id]; }); } },
     { id: 'writer', icon: '✏️', name: 'Buena escritura', desc: 'Escribir bien 20 respuestas a la primera.', test: function (d) { return spellOk(d) >= 20; } },
     { id: 'preps', icon: '📍', name: 'Sé dónde está', desc: 'Acertar 25 ejercicios de preposiciones.', test: function (d) { return tagOk(d, PC.vocab.ids.concat(['contraction', 'villes', 'pays'])) >= 25; } },
     { id: 'avoir', icon: '🎵', name: 'Reina de avoir', desc: 'Acertar 25 ejercicios de avoir.', test: function (d) { return tagOk(d, ['avoir', 'negation', 'questions', 'expressions']) >= 25; } },

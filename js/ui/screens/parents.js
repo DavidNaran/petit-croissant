@@ -116,7 +116,7 @@
       stat('✏️', 'Ejercicios respondidos', String(d.stats.answered)),
       stat('🎯', 'Acierto a la primera', acc + ' %'),
       stat('💪', 'Corregidos tras un fallo', String(d.stats.fixedAfterError)),
-      stat('📍', 'Preposiciones dominadas', mastered + ' / 13'),
+      stat('📍', 'Preposiciones dominadas', mastered + ' / ' + PC.lex.PREPS.length),
       stat('✅', 'Tandas y exámenes terminados', String(d.stats.runsDone)),
       stat('📝', 'Simulacros hechos', String(d.exams.length))));
 

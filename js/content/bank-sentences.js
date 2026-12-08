@@ -1,5 +1,5 @@
 /* bank-sentences.js — Cuaderno: 30 frases para ordenar (tocar → colocar, sin arrastrar).
-   Las preposiciones compuestas (à côté de, en face de, au milieu de…), «Est-ce que» 
+   Las preposiciones compuestas (à côté de, en face de, près de…), «Est-ce que» 
    van en UNA sola ficha. La primera ficha lleva mayúscula como pista. */
 (function (PC) {
   'use strict';
@@ -28,7 +28,7 @@
     [2, ['Ils', 'sont', 'dans', 'le parc'], ['ont-sont', 'dans']],
     [2, ['La maison', 'est', 'loin des', 'magasins'], ['contraction', 'loin']],
     // Nivel 3 · Domino
-    [3, ['Le chat', 'est', 'au milieu de', 'la place'], ['milieu', 'lieu']],
+    [3, ['La maison', 'est', 'loin de', 'la plage'], ['loin', 'lieu']],
     [3, ['Nous', "n'avons", 'pas', 'de', 'canapé'], ['negation']],
     [3, ['Est-ce que', 'vous', 'avez', 'faim', '?'], ['questions', 'expressions']],
     [3, ['Nous avons', 'deux livres', 'sur', 'le bureau'], ['avoir', 'sur']],

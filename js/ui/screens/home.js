@@ -19,7 +19,7 @@
     var first = !d.stats.answered;
     main.appendChild(PC.ui.guide(first
       ? hello + ' Soy <b>Coco</b>, un cruasán muy francés 🥐. Vamos a preparar juntos el examen de francés. Toca <b>Empezar</b> y yo te digo qué hacer.'
-      : hello + ' ¡Qué bien verte otra vez! Ya dominas <b>' + mastered + ' de 13</b> preposiciones. Toca <b>Empezar</b> y seguimos.', { autoRead: true }));
+      : hello + ' ¡Qué bien verte otra vez! Ya dominas <b>' + mastered + ' de ' + PC.lex.PREPS.length + '</b> preposiciones. Toca <b>Empezar</b> y seguimos.', { autoRead: true }));
 
     var resume = d.resume && d.runs[d.resume.runKey] ? d.resume : null;
     var nx = PC.guided.next();
@@ -31,7 +31,7 @@
         h('span', { class: 'tile-sub' }, resume ? resume.label : 'Hoy toca: ' + nx.title))));
 
     main.appendChild(h('div', { class: 'grid two' },
-      tile('vocab', '#/vocab', '📍', 'Fichas', 'Las 13 preposiciones con su dibujo'),
+      tile('vocab', '#/vocab', '📍', 'Fichas', 'Las ' + PC.lex.PREPS.length + ' preposiciones con su dibujo'),
       tile('grammar', '#/grammar', '🧩', 'Gramática', 'Preposiciones, au/du y el verbo avoir'),
       tile('practice', '#/practice', '✏️', 'Practicar', 'Cuaderno de ejercicios en tandas cortas'),
       tile('exam', '#/exam', '🏆', 'Examen', PC.exams.list.length + ' simulacros sin reloj')));

@@ -142,7 +142,7 @@
   });
 
   group('Contenidos: preposiciones y escenas', function () {
-    eq(PC.lex.PREPS.length, 13, '13 preposiciones');
+    eq(PC.lex.PREPS.length, 12, '12 preposiciones (sin au milieu de)');
     var nb = PC.content.notebook();
     PC.lex.PREPS.forEach(function (p) {
       ok(PC.art.hasScene(p.id), p.fr + ': tiene escena fija');

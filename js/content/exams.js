@@ -95,7 +95,7 @@
     {
       n: 3, title: 'Examen 3', sub: 'Reto: escribir sin ayuda',
       parts: {
-        lieu: [sWrite('a-cote'), sWrite('derriere'), sChoice('en-face', ['à côté de', 'au milieu de', 'loin de']), sPick('gauche', ['droite', 'devant', 'sous'])],
+        lieu: [sWrite('a-cote'), sWrite('derriere'), sChoice('en-face', ['à côté de', 'sous', 'loin de']), sPick('gauche', ['droite', 'devant', 'sous'])],
         contr: [cde('sac', 'a-cote', 'lit', 'write'), cde('maison', 'loin', 'arbres', 'write'), ca('Ils vont', 'cinema', 'write'), cde('boulangerie', 'en-face', 'ecole', 'write')],
         villes: [place('Mon amie habite', 'Japon', 'write'), place('Nous allons', 'Allemagne', 'write'), place('Ils vont', 'Pays-Bas', 'write')],
         avoir: [av('Vous', 'avez', 'froid ?'), av("J'", 'ai', 'un vélo.'), av('Elles', 'ont', 'douze ans.'), ch('Ils ___ dans le jardin. (están)', ['sont', 'ont', 'a'], 'sont', 'Están → être → sont.', ['ont-sont'])],
@@ -119,7 +119,7 @@
     {
       n: 5, title: 'Examen 5', sub: 'Examen final: como el de clase',
       parts: {
-        lieu: [sWrite('en-face'), sWrite('droite'), sWrite('milieu'), sPick('loin', ['pres', 'a-cote', 'en-face'])],
+        lieu: [sWrite('en-face'), sWrite('droite'), sWrite('entre'), sPick('loin', ['pres', 'a-cote', 'en-face'])],
         contr: [cde('chat', 'pres', 'hopital', 'write'), ca('Nous allons', 'boulangerie', 'write'), ca('On va', 'jardin', 'write'), cde('maison', 'en-face', 'magasins', 'write')],
         villes: [place('Ma tante habite', 'Mexique', 'write'), place('Ils vont', 'Espagne', 'write'), place('Tu habites', 'Londres', 'write')],
         avoir: [av("J'", 'ai', 'deux sœurs.'), gp('Mes cousins ___ un chien. (tienen)', 'ont', 'Ellos tienen → avoir → ils ont un chien.', ['ont-sont'], { hint: '¿Tienen o están? Tienen = avoir.' }),

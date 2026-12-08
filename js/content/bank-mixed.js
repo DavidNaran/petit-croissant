@@ -15,7 +15,7 @@
   add({ level: 3, type: 'match', speakLeft: false, pairs: [['à + le', 'au'], ['à + les', 'aux'], ['de + le', 'du'], ['de + les', 'des']], explain: 'Las cuatro contracciones.', tags: ['contraction'] });
 
   /* ---------- Comparar escenas (nivel Practico / Domino) ---------- */
-  [[2, 'sous', ['sur', 'dans']], [2, 'derriere', ['devant', 'a-cote']], [3, 'droite', ['gauche', 'entre']], [3, 'pres', ['loin', 'milieu']], [3, 'devant', ['derriere', 'dans']]].forEach(function (r) {
+  [[2, 'sous', ['sur', 'dans']], [2, 'derriere', ['devant', 'a-cote']], [3, 'droite', ['gauche', 'entre']], [3, 'pres', ['loin', 'entre']], [3, 'devant', ['derriere', 'dans']]].forEach(function (r) {
     var p = L.prep(r[1]);
     add({ level: r[0], type: 'scene-pick', prompt: L.sceneSentence(r[1]), options: [r[1]].concat(r[2]), answer: r[1],
       explain: L.sceneSentence(r[1]) + ' → ' + PC.art.sceneLabel(r[1]).toLowerCase() + '.', hint: p.fr + ' = ' + p.es + '.', tags: [r[1], 'lieu'] });
@@ -38,7 +38,7 @@
   /* ---------- Elegir: mezcla ---------- */
   add({ level: 1, type: 'choice', prompt: 'Le chat ___ faim.', options: ['a', 'à'], answer: 'a', explain: 'Le chat avait faim ✔ → a.', hint: '¿Puedes poner avait?', tags: ['a-a', 'expressions'] });
   add({ level: 1, type: 'choice', prompt: 'Nous ___ un chat.', options: ['avons', 'as'], answer: 'avons', explain: 'nous → avons.', hint: 'nous → -ons.', tags: ['avoir'] });
-  add({ level: 2, type: 'choice', prompt: 'Le chien est ___ parc. (le parc)', options: ['au milieu du', 'au milieu de le', 'au milieu de la'], answer: 'au milieu du', explain: 'de + le = du: au milieu du parc.', hint: 'le parc es masculino.', tags: ['contraction', 'milieu'] });
+  add({ level: 2, type: 'choice', prompt: 'Le chien est ___ parc. (le parc)', options: ['à côté du', 'à côté de le', 'à côté de la'], answer: 'à côté du', explain: 'de + le = du: à côté du parc.', hint: 'le parc es masculino.', tags: ['contraction', 'a-cote'] });
   add({ level: 2, type: 'choice', prompt: 'Tom ___ onze ans.', options: ['a', 'est', 'as'], answer: 'a', explain: "La edad va con avoir: il a → Tom a onze ans.", hint: 'Edad → avoir.', tags: ['expressions', 'avoir'] });
   add({ level: 2, type: 'choice', prompt: 'Elles ___ à la boulangerie. (están)', options: ['sont', 'ont', 'a'], answer: 'sont', explain: 'Están → sont.', hint: '¿Tienen o están?', tags: ['ont-sont'] });
   add({ level: 3, type: 'choice', prompt: 'Tengo un gato debajo de la cama =', options: ["J'ai un chat sous le lit.", "J'ai un chat sur le lit.", 'Je ai un chat sous le lit.', "J'ai un chat sous du lit."], answer: "J'ai un chat sous le lit.", explain: "j'ai + sous (debajo) + le lit (sin de).", hint: 'Dos cosas: el verbo y la preposición.', tags: ['avoir', 'sous'] });
