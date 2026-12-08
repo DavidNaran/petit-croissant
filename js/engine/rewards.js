@@ -24,7 +24,7 @@
     { id: 'aa', icon: '🔄', name: 'a o à: dominado', desc: 'Acertar 12 ejercicios de a / à.', test: function (d) { return tagOk(d, ['a-a']) >= 12; } },
     { id: 'exam1', icon: '📝', name: 'Primer examen', desc: 'Terminar un simulacro de examen.', test: function (d) { return d.exams.length >= 1; } },
     { id: 'improve', icon: '📈', name: '¡Mejorando!', desc: 'Sacar más nota que la vez anterior en un examen.', test: function (d) { return improvedExam(d); } },
-    { id: 'allexams', icon: '🏆', name: 'Lista para el examen', desc: 'Hacer los 3 simulacros en modo real.', test: function (d) { var s = {}; d.exams.forEach(function (e) { if (e.mode === 'real') s[e.exam] = 1; }); return Object.keys(s).length >= PC.exams.list.length; } }
+    { id: 'allexams', icon: '🏆', name: 'Lista para el examen', desc: 'Hacer todos los simulacros en modo real.', test: function (d) { var s = {}; d.exams.forEach(function (e) { if (e.mode === 'real') s[e.exam] = 1; }); return Object.keys(s).length >= PC.exams.list.length; } }
   ];
 
   function studyDays(d) { return Object.keys(d.stats.daily).filter(function (k) { return d.stats.daily[k].answered > 0; }).length; }

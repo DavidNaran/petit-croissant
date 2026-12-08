@@ -138,7 +138,7 @@
       c.checks.forEach(function (q, i) { ok(q.options.indexOf(q.answer) >= 0, c.id + ': check ' + (i + 1) + ' tiene su respuesta entre las opciones'); });
       ok(c.practice.length >= 5, c.id + ': ' + c.practice.length + ' ejercicios de práctica');
     });
-    eq(PC.exams.list.length, 3, '3 exámenes');
+    eq(PC.exams.list.length, 5, '5 exámenes');
   });
 
   group('Contenidos: preposiciones y escenas', function () {
@@ -241,7 +241,7 @@
 
   group('Contenidos: nivel 1 sin parejas que se confunden', function () {
     var PAIRS = [['sur', 'sous'], ['dans', 'devant'], ['au', 'aux'], ['du', 'des'], ['avons', 'avez']];
-    var nb = PC.content.notebook().concat(PC.content.WARM);
+    var nb = PC.content.notebook();
     var problems = 0;
     nb.filter(function (x) { return x.level === 1 && x.options; }).forEach(function (it) {
       var opts = it.options.map(function (o) { return PC.norm.base(o); });

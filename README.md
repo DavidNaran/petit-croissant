@@ -16,11 +16,11 @@ Funciona sin conexión (PWA), sin cuentas y sin enviar datos a ningún sitio: to
 
 | Parte | Contenido |
 |---|---|
-| Sesión con Coco | Calentamiento → bloque principal (el siguiente paso del camino) → juego → cierre con un dulce para la vitrina. Duración 6, 10 o 15 min. |
+| Sesión con Coco | Bloque principal (el siguiente paso del camino) → repaso rápido → cierre con un dulce para la vitrina. Duración 6, 10 o 15 min. |
 | Fichas | 13 preposiciones, cada una con **siempre la misma escena**, audio normal y lento, frase de ejemplo y «Escucha y repite». |
 | Gramática | 10 fichas en 4 pasos (explicación, ejemplos, errores y truco, práctica) con un «¿Lo has pillado?» en cada paso. |
 | Cuaderno | ≈ 210 ejercicios en 3 niveles: preposiciones, avoir, construir frases y mezcla. |
-| Exámenes | 3 simulacros de 20 preguntas en 6 partes, en modo entrenamiento o real (sin reloj, en dos partes con descanso). |
+| Exámenes | 5 simulacros de 20 preguntas en 6 partes, en modo entrenamiento o real (sin reloj, en dos partes con descanso). |
 | Progreso | Vitrina de dulces, preposiciones dominadas, gramática e insignias. |
 | Zona de padres | Tiempo, aciertos, preposiciones dominadas, gramática, errores de ortografía, sesiones (completas, a medias, dónde se para), acierto por tipo de ejercicio, recomendación, exportar/importar progreso. |
 

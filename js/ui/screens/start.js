@@ -1,9 +1,8 @@
 /* start.js — Sesión con Coco: siempre la misma rutina (crea hábito y orienta).
-   1. Calentamiento (2-3 preguntas fáciles que ya domina: empezar con un acierto)
-   2. Bloque principal: el siguiente paso del camino (teoría → práctica por niveles → exámenes → repasos)
-   3. Juego o repaso ligero
-   4. Cierre: "Hoy has conseguido…" + un dulce para la vitrina
-   Objetivo del día en una frase y una mini lista de 3 casillas que se van marcando.
+   1. Bloque principal: el siguiente paso del camino (teoría → práctica por niveles → exámenes → repasos)
+   2. Repaso rápido (preposiciones y avoir)
+   3. Cierre: "Hoy has conseguido…" + un dulce para la vitrina
+   Objetivo del día en una frase y una mini lista de 2 casillas que se van marcando.
    El progreso del camino es el PRIMER PASO NO COMPLETADO (no la cuenta de pasos "hechos"). */
 (function (PC) {
   'use strict';
@@ -46,6 +45,8 @@
     nb('sentence', 2, 'Frases 2', 'Frases un poco más largas.'),
     nb('mixed', 2, 'Mezcla 2', 'Más mezcla.'),
     exam(3, 'real', 'Examen 3', 'Un examen como el de clase: sin pistas y con la nota al final. Puedes hacerlo en dos partes.'),
+    exam(4, 'train', 'Examen 4', 'Examen 4 de práctica: un repaso de todo, la mitad elegir y la mitad escribir.'),
+    exam(5, 'real', 'Examen 5', 'El examen final, como el de clase: sin pistas y con la nota al final. Puedes hacerlo en dos partes.'),
     review(2)
   ];
 
@@ -77,7 +78,7 @@
     var step = nextStep();
     d.coco = { day: today(), started: null, last: null, activeSec: 0, closed: false, rewarded: false, answeredAtStart: d.stats.answered, okAtStart: d.stats.correctFirst,
       main: { id: step.id, title: step.title, short: step.short, say: step.say, route: step.route, icon: step.icon, kind: step.kind },
-      blocks: { warm: false, main: false, game: false } };
+      blocks: { main: false, game: false } };
     PC.store.save();
     return d.coco;
   }
@@ -86,7 +87,7 @@
     if (!d.coco || d.coco.closed || d.coco.day !== today()) return newSession();
     return d.coco;
   }
-  function blockIndex(c) { return !c.blocks.warm ? 0 : !c.blocks.main ? 1 : !c.blocks.game ? 2 : 3; }
+  function blockIndex(c) { return !c.blocks.main ? 1 : !c.blocks.game ? 2 : 3; }
   function mainDone(c) {
     if (c.blocks.main) return true;
     var st = PLAN.filter(function (p) { return p.id === c.main.id; })[0];
@@ -94,13 +95,6 @@
     return false;
   }
 
-  function pickWarm(n) {
-    var d = D();
-    var known = PC.content.notebook().filter(function (it) { var s = d.items[it.id]; return it.level === 1 && s && s.firstOk > 0 && it.type !== 'match' && it.type !== 'order'; });
-    var list = PC.shuffle(known).slice(0, n);
-    if (list.length < n) list = list.concat(PC.shuffle(PC.content.WARM).slice(0, n - list.length));
-    return list;
-  }
   function pickGame(n) {
     var d = D();
     var seen = function (t) { return d.srs[t] && d.srs[t].seen > 0; };
@@ -109,12 +103,13 @@
     var others = PC.shuffle(pool.filter(function (x) { return x.type !== 'match'; }));
     var list = [];
     if (matches.length) list.push(matches[0]);
-    else {
-      var nouns = PC.shuffle(PC.lex.NOUNS.filter(function (x) { return x.g !== 'pl'; })).slice(0, 4);
-      var it = { id: 'game-' + nouns.map(function (x) { return x.id; }).join('-'), skill: 'warm', level: 1, type: 'match', speakLeft: true, rightEs: true, pairs: nouns.map(function (x) { return [x.fr, x.emoji + ' ' + x.es]; }), explain: 'Palabras de la casa y del cole.', tags: ['vocab'] };
-      PC.content.register(it); list.push(it);
+    list = list.concat(others).slice(0, n);
+    // Al principio (aún sin práctica): escenas fáciles de preposiciones y avoir de nivel 1
+    if (list.length < n) {
+      var easy = PC.shuffle(PC.content.notebook().filter(function (it) { return it.level === 1 && (it.skill === 'preps' || it.skill === 'avoir') && (it.type === 'scene-pick' || it.type === 'choice') && list.indexOf(it) < 0; }));
+      list = list.concat(easy.slice(0, n - list.length));
     }
-    return list.concat(others.slice(0, Math.max(0, n - 1)));
+    return list;
   }
 
   function blockDone(kind) {
@@ -126,7 +121,7 @@
 
   function checklist(c) {
     var md = mainDone(c);
-    var rows = [['warm', 'Calentar', c.blocks.warm], ['main', c.main.short, md], ['game', 'Juego', c.blocks.game]];
+    var rows = [['main', c.main.short, md], ['game', 'Repaso rápido', c.blocks.game]];
     return h('ol', { class: 'checklist', 'aria-label': 'Lista de hoy' }, rows.map(function (r) {
       return h('li', { class: r[2] ? 'done' : '' }, h('span', { class: 'box', 'aria-hidden': 'true' }, r[2] ? '✔' : ''), h('span', null, r[1]), h('span', { class: 'sr-only' }, r[2] ? ' (hecho)' : ' (pendiente)'));
     }));
@@ -183,13 +178,11 @@
     var cfg = PC.settings.session();
     var step = doneCount();
     var say, btnText, go;
-    if (idx === 0) {
-      say = (c.started ? '' : (name ? '¡Hola, ' + name + '! ' : '¡Hola! ')) + 'Objetivo de hoy: ' + c.main.title + '. Unos ' + cfg.min + ' minutos. Primero calentamos con preguntas fáciles.';
-      btnText = c.started ? '▶ Calentar' : '▶ Empezar'; go = '#/session/warm';
-    } else if (idx === 1) {
-      say = c.main.say; btnText = '▶ ' + c.main.title; go = c.main.route;
+    if (idx === 1) {
+      say = (c.started ? '' : (name ? '¡Hola, ' + name + '! ' : '¡Hola! ') + 'Unos ' + cfg.min + ' minutos. ') + c.main.say;
+      btnText = '▶ ' + c.main.title; go = c.main.route;
     } else {
-      say = '¡Muy bien! Para terminar, un juego corto.'; btnText = '▶ Juego'; go = '#/session/game';
+      say = '¡Muy bien! Para terminar, un repaso rápido.'; btnText = '▶ Repaso rápido'; go = '#/session/game';
     }
     main.appendChild(PC.ui.pageHead('Sesión con Coco', '#/home'));
     main.appendChild(PC.ui.guide(say));
@@ -203,9 +196,10 @@
     setTimeout(function () { PC.speech.say(say, { lang: 'es' }); }, 350);
   });
 
-  /* Bloques de calentamiento y juego */
+  /* Repaso rápido final */
   PC.router.add('session', 'Sesión', function (main, params, query) {
-    var kind = params[0] === 'game' ? 'game' : 'warm';
+    if (params[0] !== 'game') { location.hash = '#/start'; return; }
+    var kind = 'game';
     var cfg = PC.settings.session();
     var runKey = 'coco-' + kind;
     var resume = !!query.resume && !!D().runs[runKey];
@@ -214,12 +208,12 @@
     var box = h('div');
     main.appendChild(box);
     PC.Runner(box, {
-      key: runKey, runKey: runKey, title: kind === 'warm' ? 'Calentamiento' : 'Juego', label: kind === 'warm' ? 'el calentamiento' : 'el juego',
-      items: resume ? null : (kind === 'warm' ? pickWarm(cfg.warm) : pickGame(cfg.game)), mode: 'practice',
+      key: runKey, runKey: runKey, title: 'Repaso rápido', label: 'el repaso rápido',
+      items: resume ? null : pickGame(cfg.game), mode: 'practice',
       route: '#/session/' + kind, backHref: '#/start', resume: resume, session: kind
     });
   });
 
   PC.guided = { PLAN: PLAN, next: nextStep, total: PLAN.length, doneCount: doneCount, current: current };
-  PC.session = { blockDone: blockDone, current: current, pickWarm: pickWarm, pickGame: pickGame };
+  PC.session = { blockDone: blockDone, current: current, pickGame: pickGame };
 })(window.PC);

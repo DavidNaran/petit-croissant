@@ -127,7 +127,7 @@
     var ses = d.sessions || [];
     var doneS = ses.filter(function (x) { return x.done; });
     var avgMin = doneS.length ? Math.round(doneS.reduce(function (a, x) { return a + (x.minutes || 0); }, 0) / doneS.length) : null;
-    var BLOCK = ['el calentamiento', 'el bloque principal', 'el juego final', 'el cierre'];
+    var BLOCK = ['el principio', 'el bloque principal', 'el repaso final', 'el cierre'];
     var stops = {};
     ses.filter(function (x) { return !x.done; }).forEach(function (x) { stops[x.stoppedAt] = (stops[x.stoppedAt] || 0) + 1; });
     var topStop = Object.keys(stops).sort(function (a, b) { return stops[b] - stops[a]; })[0];

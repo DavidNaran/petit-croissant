@@ -37,7 +37,7 @@
     liaison: true,     // ayuda visual de liaisons (nous‿avons)
     speakOptions: false // leer en voz alta la opción que se toca
   };
-  var SESSION = { short: { label: 'Corta (6 min)', min: 6, warm: 2, main: 5, game: 3 }, normal: { label: 'Normal (10 min)', min: 10, warm: 3, main: 7, game: 4 }, long: { label: 'Larga (15 min)', min: 15, warm: 3, main: 8, game: 6 } };
+  var SESSION = { short: { label: 'Corta (6 min)', min: 6, main: 5, game: 3 }, normal: { label: 'Normal (10 min)', min: 10, main: 7, game: 4 }, long: { label: 'Larga (15 min)', min: 15, main: 8, game: 6 } };
   var LIMITS = { size: [16, 30, 2], letter: [0, 0.2, 0.03], word: [0, 0.6, 0.1], line: [1.3, 2.2, 0.15] };
 
   function get() {

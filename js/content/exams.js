@@ -103,6 +103,32 @@
           ch('No hay perro en el parque =', ["Il n'y a pas de chien dans le parc.", "Il n'a pas de chien dans le parc.", "Il n'y a pas un chien dans le parc."], "Il n'y a pas de chien dans le parc.", "Il n'y a pas de = no hay.", ['il-y-a', 'negation'])],
         aa: [aa('Elle ___ peur du chat.', 'a', 'write'), ord(['Nous', "n'avons", 'pas', 'de', 'canapé'], ['negation'])]
       }
+    },
+    {
+      n: 4, title: 'Examen 4', sub: 'Repaso general: mitad elegir, mitad escribir',
+      parts: {
+        lieu: [sChoice('derriere', ['devant', 'entre']), sWrite('pres'), sPick('dans', ['sous', 'entre']), sWrite('gauche')],
+        contr: [cde('chien', 'a-cote', 'armoire'), ca('Tu vas', 'place', 'write'), cde('livre', 'pres', 'tableau', 'write'), ca('Elles vont', 'magasins')],
+        villes: [place('Mon cousin habite', 'Maroc'), place('Nous allons', 'Lisbonne', 'write'), place('Vous allez', 'Italie', 'write')],
+        avoir: [av('Tu', 'as', 'une lampe.', ['a', 'avez']), av('Nous', 'avons', 'deux chats.'), av('Vous', 'avez', 'un livre ?'), av('Ils', 'ont', 'une piscine.', ['sont', 'a'])],
+        expr: [Object.assign(ch('Elle a ___ : elle veut un pull.', ['froid', 'chaud', 'faim'], 'froid', 'Quiere un jersey → tiene frío → froid.', ['expressions']), { hint: '¿Para qué sirve un jersey?' }),
+          gp("Vous n'avez pas ___ sac.", 'de', "Después de pas va de (no un): vous n'avez pas de sac.", ['negation'], { hint: 'Después de pas, una palabra muy corta.' })],
+        aa: [aa('Mon chien ___ soif.', 'a'), aa('Elles vont ___ Berlin.', 'à', 'write'), ord(['Mon frère', 'a', 'un vélo', 'dans', 'le jardin'], ['avoir'])]
+      }
+    },
+    {
+      n: 5, title: 'Examen 5', sub: 'Examen final: como el de clase',
+      parts: {
+        lieu: [sWrite('en-face'), sWrite('droite'), sWrite('milieu'), sPick('loin', ['pres', 'a-cote', 'en-face'])],
+        contr: [cde('chat', 'pres', 'hopital', 'write'), ca('Nous allons', 'boulangerie', 'write'), ca('On va', 'jardin', 'write'), cde('maison', 'en-face', 'magasins', 'write')],
+        villes: [place('Ma tante habite', 'Mexique', 'write'), place('Ils vont', 'Espagne', 'write'), place('Tu habites', 'Londres', 'write')],
+        avoir: [av("J'", 'ai', 'deux sœurs.'), gp('Mes cousins ___ un chien. (tienen)', 'ont', 'Ellos tienen → avoir → ils ont un chien.', ['ont-sont'], { hint: '¿Tienen o están? Tienen = avoir.' }),
+          Object.assign(ch('Elles ___ à la piscine. (están)', ['ont', 'sont', 'a', 'est'], 'sont', 'Están → être → elles sont.', ['ont-sont']), { hint: '¿Tienen o están? Están = être.' })],
+        expr: [gp("Je n'ai pas ___ ordinateur.", "d'", "Después de pas va de, y delante de vocal se escribe d' → je n'ai pas d'ordinateur.", ['negation'], { hint: 'Ordinateur empieza por vocal.' }),
+          gp('Tu ___ pas peur ? (no tienes)', "n'as", "Tu n'as pas peur ? (ne + as → n'as).", ['negation', 'expressions'], { hint: 'Ne delante de vocal pierde la e.' }),
+          Object.assign(ch('Tenemos sueño =', ['Nous avons sommeil.', 'Nous sommes sommeil.', 'Nous avez sommeil.', 'Nous avons faim.'], 'Nous avons sommeil.', 'Tener sueño → avoir sommeil → nous avons sommeil.', ['expressions']), { hint: 'Sueño = sommeil, y nous → avons.' })],
+        aa: [aa("Nous sommes ___ l'école.", 'à', 'write'), ord(['Est-ce que', 'vous', 'avez', 'un jardin', '?'], ['questions']), ord(['Elles', "n'ont", 'pas', 'de', 'vélo'], ['negation'])]
+      }
     }
   ];
 
