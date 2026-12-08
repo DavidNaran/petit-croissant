@@ -39,6 +39,7 @@
     main.appendChild(h('div', { class: 'grid two', style: { marginTop: '14px' } },
       mini('#/review', '🎯', 'Repasar mis errores', errors ? errors + ' para repasar' : 'Nada pendiente 🎉'),
       mini('#/practice/mix', '🎲', 'Práctica sorpresa', 'Mezcla lo que más te cuesta'),
+      mini('#/print', '🖨️', 'Fichas para imprimir', 'Con solucionario aparte'),
       mini('#/progress', '🧁', 'Mi progreso', (d.rewards.stars || 0) + ' estrellas · ' + ((d.rewards.pastries || []).length) + ' dulces'),
       mini('#/settings', '⚙️', 'Ajustes', 'Letra, colores y voz'),
       mini('#/parents', '👪', 'Zona de padres', 'Resultados y consejos')));

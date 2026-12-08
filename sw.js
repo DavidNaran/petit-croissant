@@ -1,9 +1,9 @@
 /* sw.js — Service worker: guarda la app en caché para usarla sin conexión.
    Al cambiar archivos, sube el número de VERSION para que se actualice. */
-var VERSION = 'pc-v2';
+var VERSION = 'pc-v3';
 var FILES = [
   './', 'index.html', 'manifest.webmanifest',
-  'css/tokens.css', 'css/app.css', 'css/exercises.css',
+  'css/tokens.css', 'css/app.css', 'css/exercises.css', 'css/print.css',
   'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'js/ui/dom.js', 'js/core/store.js', 'js/core/timer.js', 'js/a11y/settings.js', 'js/a11y/speech.js',
   'js/art/art.js', 'js/content/lexicon.js', 'js/content/grammar-cards.js', 'js/content/bank-preps.js',
@@ -11,9 +11,9 @@ var FILES = [
   'js/content/exams.js', 'js/content/index.js',
   'js/engine/normalize.js', 'js/engine/diff.js', 'js/engine/checker.js', 'js/engine/srs.js', 'js/engine/picker.js',
   'js/engine/feedback.js', 'js/engine/rewards.js',
-  'js/ui/components.js', 'js/exercises/renderers.js', 'js/ui/runner.js', 'js/core/router.js',
+  'js/ui/components.js', 'js/exercises/renderers.js', 'js/ui/runner.js', 'js/print/sheets.js', 'js/core/router.js',
   'js/ui/screens/start.js', 'js/ui/screens/home.js', 'js/ui/screens/vocab.js', 'js/ui/screens/grammar.js', 'js/ui/screens/practice.js',
-  'js/ui/screens/exam.js', 'js/ui/screens/progress.js', 'js/ui/screens/parents.js', 'js/ui/screens/settings.js',
+  'js/ui/screens/exam.js', 'js/ui/screens/progress.js', 'js/ui/screens/parents.js', 'js/ui/screens/settings.js', 'js/ui/screens/print.js',
   'js/core/app.js'
 ];
 var OPTIONAL = ['fonts/OpenDyslexic-Regular.woff2', 'fonts/OpenDyslexic-Bold.woff2', 'fonts/OpenDyslexic-Regular.otf', 'fonts/OpenDyslexic-Bold.otf'];
