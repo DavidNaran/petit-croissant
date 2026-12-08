@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Petit Croissant</title>
+  <meta name="description" content="Français · 6.º de Primaria: preposiciones de lugar y el verbo avoir, con Coco.">
+  <meta name="theme-color" content="#2d5ea8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Petit Croissant">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/exercises.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="topbar" role="banner">
+    <a class="topbar-home" href="#/home" aria-label="Ir al inicio">
+      <span class="logo" id="logo" aria-hidden="true"></span><span class="topbar-title">Petit Croissant</span>
+    </a>
+    <nav class="topbar-actions" aria-label="Accesos rápidos">
+      <a class="icon-btn" href="#/progress" aria-label="Mi progreso"><span aria-hidden="true">⭐</span><span class="icon-btn-label" id="star-count">0</span></a>
+      <a class="icon-btn" href="#/settings" aria-label="Ajustes"><span aria-hidden="true">⚙️</span><span class="icon-btn-label">Ajustes</span></a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <div id="toast-root" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <!-- Núcleo -->
+  <script src="js/ui/dom.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/timer.js"></script>
+  <script src="js/a11y/settings.js"></script>
+  <script src="js/a11y/speech.js"></script>
+  <!-- Dibujos y contenidos -->
+  <script src="js/art/art.js"></script>
+  <script src="js/content/lexicon.js"></script>
+  <script src="js/content/grammar-cards.js"></script>
+  <script src="js/content/bank-preps.js"></script>
+  <script src="js/content/bank-avoir.js"></script>
+  <script src="js/content/bank-sentences.js"></script>
+  <script src="js/content/bank-mixed.js"></script>
+  <script src="js/content/exams.js"></script>
+  <script src="js/content/index.js"></script>
+  <!-- Motor -->
+  <script src="js/engine/normalize.js"></script>
+  <script src="js/engine/diff.js"></script>
+  <script src="js/engine/checker.js"></script>
+  <script src="js/engine/srs.js"></script>
+  <script src="js/engine/picker.js"></script>
+  <script src="js/engine/feedback.js"></script>
+  <script src="js/engine/rewards.js"></script>
+  <!-- Interfaz -->
+  <script src="js/ui/components.js"></script>
+  <script src="js/exercises/renderers.js"></script>
+  <script src="js/ui/runner.js"></script>
+  <script src="js/core/router.js"></script>
+  <script src="js/ui/screens/start.js"></script>
+  <script src="js/ui/screens/home.js"></script>
+  <script src="js/ui/screens/vocab.js"></script>
+  <script src="js/ui/screens/grammar.js"></script>
+  <script src="js/ui/screens/practice.js"></script>
+  <script src="js/ui/screens/exam.js"></script>
+  <script src="js/ui/screens/progress.js"></script>
+  <script src="js/ui/screens/parents.js"></script>
+  <script src="js/ui/screens/settings.js"></script>
+  <script src="js/core/app.js"></script>
+</body>
+</html>
