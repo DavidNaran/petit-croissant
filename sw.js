@@ -1,6 +1,6 @@
 /* sw.js — Service worker: guarda la app en caché para usarla sin conexión.
    Al cambiar archivos, sube el número de VERSION para que se actualice. */
-var VERSION = 'pc-v3';
+var VERSION = 'pc-v4';
 var FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'css/tokens.css', 'css/app.css', 'css/exercises.css', 'css/print.css',

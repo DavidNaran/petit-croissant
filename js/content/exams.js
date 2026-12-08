@@ -88,7 +88,7 @@
         villes: [place('Mon oncle habite', 'Canada'), place('Elle va', 'États-Unis'), place("J'habite", 'Barcelone', 'write')],
         avoir: [av('Vous', 'avez', 'un ordinateur.', ['avons', 'as']), av('Elle', 'a', 'onze ans.', ['as', 'ont']), av('Nous', 'avons', 'une boîte.'), av('Ils', 'ont', 'un chat.')],
         expr: [ch("Il a ___ : il veut de l'eau.", ['soif', 'peur', 'froid'], 'soif', 'Quiere agua → sed → soif.', ['expressions']),
-          gp("Nous n'avons pas ___ jardin.", 'de', 'Después de pas: de.', ['negation']), ch('___ un chat sous la table. (Hay)', ['Il y a', 'Il a', 'Il y ont'], 'Il y a', 'Hay = il y a.', ['il-y-a'])],
+          gp("Nous n'avons pas ___ jardin.", 'de', 'Después de pas: de.', ['negation']), ch('Elle ___ peur du chien.', ['a', 'as', 'ont'], 'a', 'Tener miedo = avoir peur: elle a peur.', ['expressions'])],
         aa: [aa('Je vais ___ Madrid.', 'à'), ord(['Est-ce que', 'tu', 'as', 'un chien', '?'], ['questions'])]
       }
     },
@@ -100,7 +100,7 @@
         villes: [place('Mon amie habite', 'Japon', 'write'), place('Nous allons', 'Allemagne', 'write'), place('Ils vont', 'Pays-Bas', 'write')],
         avoir: [av('Vous', 'avez', 'froid ?'), av("J'", 'ai', 'un vélo.'), av('Elles', 'ont', 'douze ans.'), ch('Ils ___ dans le jardin. (están)', ['sont', 'ont', 'a'], 'sont', 'Están → être → sont.', ['ont-sont'])],
         expr: [gp("J'ai ___ : je veux dormir.", 'sommeil', 'Quiero dormir → sueño → sommeil.', ['expressions']), gp("Il ___ pas de sac. (no tiene)", "n'a", "Il n'a pas de sac.", ['negation']),
-          ch('No hay perro en el parque =', ["Il n'y a pas de chien dans le parc.", "Il n'a pas de chien dans le parc.", "Il n'y a pas un chien dans le parc."], "Il n'y a pas de chien dans le parc.", "Il n'y a pas de = no hay.", ['il-y-a', 'negation'])],
+          ch('No tenemos perro =', ["Nous n'avons pas de chien.", 'Nous ne avons pas de chien.', "Nous n'avons pas un chien."], "Nous n'avons pas de chien.", "n'avons pas de = no tenemos.", ['negation'])],
         aa: [aa('Elle ___ peur du chat.', 'a', 'write'), ord(['Nous', "n'avons", 'pas', 'de', 'canapé'], ['negation'])]
       }
     },

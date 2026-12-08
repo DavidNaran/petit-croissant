@@ -29,7 +29,7 @@
    [2, 'Nous avez un jardin.', false, 'nous → avons: Nous avons un jardin.', ['avoir']],
    [2, 'Je vais en France.', true, 'Bien: país femenino → en.', ['pays']],
    [2, 'Ils sont un chat.', false, 'Tienen → Ils ont un chat.', ['ont-sont']],
-   [3, "Il n'y a pas de livre sur le bureau.", true, "Bien: il n'y a pas de + sur le bureau.", ['il-y-a', 'negation']],
+   [3, "Je n'ai pas de livre sur le bureau.", true, "Bien: je n'ai pas de + sur le bureau.", ['negation', 'sur']],
    [3, 'La maison est loin de les magasins.', false, 'de + les = des: loin des magasins.', ['contraction']],
    [3, 'Elle a mal à la tête.', true, 'Bien: a (tiene) y à la (femenino).', ['a-a', 'expressions']]].forEach(function (r) {
     add({ level: r[0], type: 'truefalse', prompt: r[1], answer: r[2], explain: r[3], hint: 'Lee despacio, palabra por palabra.', tags: r[4] });

@@ -1,5 +1,5 @@
 /* bank-avoir.js — Cuaderno: verbo avoir (≈65): conjugación, negación, preguntas, expresiones,
-   il y a, a / à (≥15) e ils ont / ils sont (≥10).
+   a / à (≥15) e ils ont / ils sont (≥10).
    Homófonos (a/à, ont/on): la pista es de SIGNIFICADO, no de sonido. */
 (function (PC) {
   'use strict';
@@ -63,9 +63,9 @@
   add({ level: 2, type: 'gap', prompt: 'Il a ___ : il veut dormir.', bank: ['sommeil', 'peur', 'chaud'], answer: 'sommeil', explain: 'Quiere dormir → tiene sueño → sommeil.', hint: 'dormir = dormir.', tags: ['expressions'] });
   add({ level: 2, type: 'gap', prompt: "J'ai mal ___ tête. (la tête)", bank: ['à la', 'au', 'aux'], answer: 'à la', explain: "J'ai mal à la tête: la tête es femenino.", hint: 'la tête es femenino.', tags: ['expressions', 'contraction'] });
 
-  /* ---------- Nivel 2 · Il y a ---------- */
-  add({ level: 2, type: 'choice', prompt: '___ un chat sous la table. (Hay)', options: ['Il y a', 'Il a', 'Il y ont'], answer: 'Il y a', explain: 'Hay = il y a.', hint: 'Hay…', tags: ['il-y-a'] });
-  add({ level: 2, type: 'choice', prompt: 'Hay tres libros sobre la mesa =', options: ['Il y a trois livres sur la table.', 'Il ont trois livres sur la table.', 'Il a trois livres sur la table.'], answer: 'Il y a trois livres sur la table.', explain: 'Il y a no cambia.', hint: 'Hay = …', tags: ['il-y-a'] });
+  /* ---------- Nivel 2 · Conjugación en frase ---------- */
+  add({ level: 2, type: 'choice', prompt: 'Ella tiene un gato debajo de la mesa =', options: ['Elle a un chat sous la table.', 'Elle as un chat sous la table.', 'Elle ont un chat sous la table.'], answer: 'Elle a un chat sous la table.', explain: 'elle → a: Elle a un chat.', hint: 'elle = ella.', tags: ['avoir', 'sous'] });
+  add({ level: 2, type: 'choice', prompt: 'Tenemos tres libros =', options: ['Nous avons trois livres.', 'Nous avez trois livres.', 'Nous ont trois livres.'], answer: 'Nous avons trois livres.', explain: 'nous → avons.', hint: 'nous = nosotros.', tags: ['avoir'] });
 
   /* ---------- Nivel 2 · a / à ---------- */
   [['Elle ___ un sac rouge.', 'a', 'Elle avait un sac ✔ → a.'], ['Je vais ___ la boulangerie.', 'à', 'Je vais avait la boulangerie ✘ → à.'],
@@ -94,8 +94,8 @@
     add({ level: 3, type: 'gap', prompt: r[0], answer: r[1], explain: r[1] === 'ont' ? 'Tienen → ont (suena con z).' : 'Están → sont (suena con s).', hint: '¿Tienen o están?', tags: ['ont-sont'] });
   });
   add({ level: 3, type: 'gap', prompt: "J'ai ___ : je veux manger.", answer: 'faim', explain: "J'ai faim = tengo hambre.", hint: 'manger = comer.', tags: ['expressions'] });
-  add({ level: 3, type: 'choice', prompt: '¿Cuál está bien?', options: ["Il y a un chien et il n'a pas de jardin.", 'Il a un chien et il ne a pas de jardin.', "Il y a un chien et il n'a pas un jardin.", "Il y ont un chien et il n'a pas de jardin."], answer: "Il y a un chien et il n'a pas de jardin.",
-    explain: "Il y a (hay) + il n'a pas de (no tiene).", hint: 'Revisa il y a, n\' y de.', tags: ['il-y-a', 'negation'] });
+  add({ level: 3, type: 'choice', prompt: '¿Cuál está bien?', options: ["Il a un chien mais il n'a pas de jardin.", 'Il a un chien mais il ne a pas de jardin.', "Il a un chien mais il n'a pas un jardin.", "Il as un chien mais il n'a pas de jardin."], answer: "Il a un chien mais il n'a pas de jardin.",
+    explain: "Il a (tiene) + il n'a pas de (no tiene).", hint: "Revisa il a, n' y de.", tags: ['avoir', 'negation'] });
 
   PC.bank = PC.bank || {};
   PC.bank.avoir = items;

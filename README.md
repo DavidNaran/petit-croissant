@@ -1,6 +1,6 @@
 # Petit Croissant · Français 6.º de Primaria
 
-App web para preparar el examen de francés de 6.º de Primaria: **preposiciones de lugar** (con contracciones y ciudades/países) y el **verbo avoir** (conjugación, elisión, negación, preguntas, expresiones, il y a, a/à, ont/sont).
+App web para preparar el examen de francés de 6.º de Primaria: **preposiciones de lugar** (con contracciones y ciudades/países) y el **verbo avoir** (conjugación, elisión, negación, preguntas, expresiones, a/à, ont/sont).
 
 Pensada para una alumna con dislexia y dificultades de atención: letra Verdana grande, sin cursivas, una idea por pantalla, audio en todo, sesiones cortas guiadas por **Coco** (un cruasán con lazo rosa), modo concentración y corrección que separa la ortografía de la comprensión.
 

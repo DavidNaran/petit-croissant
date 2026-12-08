@@ -33,7 +33,6 @@
     card('negation', 'Negación', 'Cómo decir que no: ne … pas.'),
     nb('avoir', 2, 'Avoir nivel 2', 'Practicamos avoir un poco más.'),
     card('ont-sont', 'ont / sont', 'ils ont o ils sont: tienen o son.'),
-    card('il-y-a', 'Il y a', 'Il y a: hay.'),
     card('questions', 'Preguntas', 'Cómo preguntar con Est-ce que.'),
     nb('sentence', 1, 'Ordenar frases', 'Vamos a construir frases tocando las fichas en orden.'),
     exam(1, 'train', 'Examen 1', 'Tu primer examen de práctica: con pistas y sin reloj.'),

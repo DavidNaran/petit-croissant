@@ -20,7 +20,7 @@
   L.PREPS.forEach(function (p) { GRAMMAR_TAGS[p.id] = { label: p.fr, card: 'prepositions', prep: true }; });
   [['contraction', 'Contracciones (au, du…)', 'contractions'], ['villes', 'Ciudades (à)', 'villes'], ['pays', 'Países (en, au, aux)', 'villes'],
    ['avoir', 'Avoir: conjugación', 'avoir'], ['negation', 'Negación', 'negation'], ['questions', 'Preguntas', 'questions'],
-   ['expressions', 'Expresiones con avoir', 'expressions'], ['il-y-a', 'Il y a', 'il-y-a'], ['a-a', 'a / à', 'a-a'], ['ont-sont', 'ils ont / ils sont', 'ont-sont'],
+   ['expressions', 'Expresiones con avoir', 'expressions'], ['a-a', 'a / à', 'a-a'], ['ont-sont', 'ils ont / ils sont', 'ont-sont'],
    ['order', 'Orden de las palabras', null]].forEach(function (r) { GRAMMAR_TAGS[r[0]] = { label: r[1], card: r[2] }; });
 
   var byId = {};

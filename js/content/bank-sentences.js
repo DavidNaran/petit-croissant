@@ -1,5 +1,5 @@
 /* bank-sentences.js — Cuaderno: 30 frases para ordenar (tocar → colocar, sin arrastrar).
-   Las preposiciones compuestas (à côté de, en face de, au milieu de…), «Est-ce que» e «Il y a»
+   Las preposiciones compuestas (à côté de, en face de, au milieu de…), «Est-ce que» 
    van en UNA sola ficha. La primera ficha lleva mayúscula como pista. */
 (function (PC) {
   'use strict';
@@ -15,7 +15,7 @@
     [1, ['Ils', 'ont', 'deux chiens'], ['avoir', 'ont-sont']],
     [1, ["J'ai", 'onze', 'ans'], ['expressions']],
     [1, ["J'habite", 'à', 'Madrid'], ['villes']],
-    [1, ['Il y a', 'un chat', 'dans le jardin'], ['il-y-a']],
+    [1, ['Elle a', 'un chat', 'dans le jardin'], ['avoir', 'dans']],
     // Nivel 2 · Practico
     [2, ['Le sac', 'est', 'à côté du', 'lit'], ['contraction', 'a-cote']],
     [2, ['La boulangerie', 'est', 'en face de', "l'école"], ['en-face', 'lieu']],
@@ -31,12 +31,12 @@
     [3, ['Le chat', 'est', 'au milieu de', 'la place'], ['milieu', 'lieu']],
     [3, ['Nous', "n'avons", 'pas', 'de', 'canapé'], ['negation']],
     [3, ['Est-ce que', 'vous', 'avez', 'faim', '?'], ['questions', 'expressions']],
-    [3, ['Il y a', 'deux livres', 'sur', 'le bureau'], ['il-y-a', 'sur']],
+    [3, ['Nous avons', 'deux livres', 'sur', 'le bureau'], ['avoir', 'sur']],
     [3, ['Mes amis', 'vont', 'aux', 'États-Unis'], ['pays']],
     [3, ["J'ai", 'mal', 'à la', 'tête'], ['expressions']],
     [3, ['Le chien', 'est', 'derrière', 'la porte'], ['derriere', 'lieu']],
     [3, ['Elles', 'ont', 'soif', 'et', 'faim'], ['expressions', 'ont-sont'], [['Elles', 'ont', 'faim', 'et', 'soif']]],
-    [3, ["Il n'y a pas", 'de chat', 'sous', 'le lit'], ['il-y-a', 'negation', 'sous']],
+    [3, ["Ils n'ont pas", 'de chat', 'sous', 'le lit'], ['negation', 'sous']],
     [3, ['Le chat', 'est', 'à gauche de', 'la boîte'], ['gauche', 'lieu']]
   ];
   function sentence(chunks) {

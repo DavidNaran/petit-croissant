@@ -20,7 +20,7 @@
     { id: 'explorer', icon: '🧭', name: 'Exploradora', desc: 'Abrir las 13 fichas de preposiciones.', test: function (d) { return Object.keys(d.stats.vocabVisited || {}).length >= 13; } },
     { id: 'writer', icon: '✏️', name: 'Buena escritura', desc: 'Escribir bien 20 respuestas a la primera.', test: function (d) { return spellOk(d) >= 20; } },
     { id: 'preps', icon: '📍', name: 'Sé dónde está', desc: 'Acertar 25 ejercicios de preposiciones.', test: function (d) { return tagOk(d, PC.vocab.ids.concat(['contraction', 'villes', 'pays'])) >= 25; } },
-    { id: 'avoir', icon: '🎵', name: 'Reina de avoir', desc: 'Acertar 25 ejercicios de avoir.', test: function (d) { return tagOk(d, ['avoir', 'negation', 'questions', 'expressions', 'il-y-a']) >= 25; } },
+    { id: 'avoir', icon: '🎵', name: 'Reina de avoir', desc: 'Acertar 25 ejercicios de avoir.', test: function (d) { return tagOk(d, ['avoir', 'negation', 'questions', 'expressions']) >= 25; } },
     { id: 'aa', icon: '🔄', name: 'a o à: dominado', desc: 'Acertar 12 ejercicios de a / à.', test: function (d) { return tagOk(d, ['a-a']) >= 12; } },
     { id: 'exam1', icon: '📝', name: 'Primer examen', desc: 'Terminar un simulacro de examen.', test: function (d) { return d.exams.length >= 1; } },
     { id: 'improve', icon: '📈', name: '¡Mejorando!', desc: 'Sacar más nota que la vez anterior en un examen.', test: function (d) { return improvedExam(d); } },

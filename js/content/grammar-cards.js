@@ -315,46 +315,6 @@
       ]
     },
     {
-      id: 'il-y-a', title: 'Il y a', icon: '👉', group: 'avoir', tag: 'il-y-a',
-      short: 'Il y a = hay',
-      explain: [
-        '<b>Il y a</b> = hay.',
-        'No cambia nunca: il y a un chat, il y a deux chats.',
-        "Para decir que no hay: <b>Il n'y a pas de</b> …"
-      ],
-      scheme: [[{ t: 'Il y a', k: 'verb', s: 'hay (un bloque)' }, { t: 'un chat', k: 'other', s: 'qué' }, { t: 'sous la table', k: 'prep', s: 'dónde' }],
-               [{ t: "Il n'y a pas de", k: 'neg', s: 'no hay' }, { t: 'chien', k: 'other', s: 'qué' }]],
-      examples: [
-        ['Il y a un chat sous la table.', 'Hay un gato debajo de la mesa.'],
-        ['Il y a deux livres sur le bureau.', 'Hay dos libros encima del escritorio.'],
-        ["Il n'y a pas de chien dans le jardin.", 'No hay perro en el jardín.'],
-        ['Dans la maison, il y a un canapé.', 'En la casa hay un sofá.']
-      ],
-      solved: [
-        { q: '___ un sac sous la chaise.', a: 'Il y a', why: 'Hay = il y a.' },
-        { q: "Il n'y a pas ___ chat.", a: 'de', why: 'Después de pas: de.' },
-        { q: 'Il y a deux chats. ¿Cambia «a»?', a: 'No', why: 'Il y a no cambia aunque haya muchos.' }
-      ],
-      mistakes: [
-        { wrong: 'Il a un chat sous la table. (= hay)', right: 'Il y a un chat sous la table.', why: 'hay = il y a. il a = él tiene.' },
-        { wrong: 'Il y ont deux chats.', right: 'Il y a deux chats.', why: 'Il y a no cambia.' },
-        { wrong: "Il n'y a pas un chien.", right: "Il n'y a pas de chien.", why: 'Después de pas: de.' }
-      ],
-      trick: { icon: '👉', text: 'il · y · a: tres palabritas que van siempre juntas y no cambian. Significan «hay».' },
-      checks: [
-        chk('Il y a =', ['hay', 'él tiene'], 'hay', 'Il y a = hay.'),
-        chk('Hay dos libros =', ['Il y a deux livres.', 'Il y ont deux livres.'], 'Il y a deux livres.', 'No cambia.'),
-        chk('No hay perro =', ["Il n'y a pas de chien.", "Il n'a pas de chien."], "Il n'y a pas de chien.", "Il n'y a pas de = no hay.")
-      ],
-      practice: [
-        ch('___ un chat sous la table. (Hay)', ['Il y a', 'Il a'], 'Il y a', 'Hay = il y a.', 'Hay…', { tags: ['il-y-a'] }),
-        ch('___ deux sacs sur le lit. (Hay)', ['Il y a', 'Il y ont'], 'Il y a', 'Il y a no cambia.', '¿Cambia con plural?', { tags: ['il-y-a'] }),
-        ch("Il n'y a pas ___ chien.", ['de', 'un'], 'de', 'Después de pas: de.', 'pas…', { tags: ['il-y-a', 'negation'] }),
-        tf('Il y a trois livres dans le sac.', true, 'Bien: il y a = hay, no cambia.', '¿Cambia il y a?'),
-        tf('Il y ont deux chiens.', false, 'Il y a no cambia: Il y a deux chiens.', '¿Cambia il y a?')
-      ]
-    },
-    {
       id: 'a-a', title: 'a ou à ?', icon: '🔄', group: 'avoir', tag: 'a-a',
       short: 'il a (tiene) · à Paris (a / en)',
       explain: [

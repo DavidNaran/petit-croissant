@@ -132,7 +132,7 @@
     PC.content.TOPICS.forEach(function (t) {
       [1, 2].forEach(function (l) { ok(t.bank.some(function (x) { return x.level === l; }), t.title + ': tiene nivel ' + l); });
     });
-    eq(PC.grammar.list.length, 10, '10 fichas de gramática');
+    eq(PC.grammar.list.length, 9, '9 fichas de gramática');
     PC.grammar.list.forEach(function (c) {
       eq(c.checks.length, 3, c.id + ': 3 preguntas «¿Lo has pillado?»');
       c.checks.forEach(function (q, i) { ok(q.options.indexOf(q.answer) >= 0, c.id + ': check ' + (i + 1) + ' tiene su respuesta entre las opciones'); });
