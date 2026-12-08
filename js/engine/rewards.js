@@ -19,9 +19,9 @@
     { id: 'days5', icon: '🗓️', name: 'Constancia', desc: 'Practicar 5 días distintos.', test: function (d) { return studyDays(d) >= 5; } },
     { id: 'explorer', icon: '🧭', name: 'Exploradora', desc: 'Abrir todas las fichas de preposiciones.', test: function (d) { return PC.lex.PREPS.every(function (p) { return (d.stats.vocabVisited || {})[p.id]; }); } },
     { id: 'writer', icon: '✏️', name: 'Buena escritura', desc: 'Escribir bien 20 respuestas a la primera.', test: function (d) { return spellOk(d) >= 20; } },
-    { id: 'preps', icon: '📍', name: 'Sé dónde está', desc: 'Acertar 25 ejercicios de preposiciones.', test: function (d) { return tagOk(d, PC.vocab.ids.concat(['contraction', 'villes', 'pays'])) >= 25; } },
-    { id: 'avoir', icon: '🎵', name: 'Reina de avoir', desc: 'Acertar 25 ejercicios de avoir.', test: function (d) { return tagOk(d, ['avoir', 'negation', 'questions', 'expressions']) >= 25; } },
-    { id: 'aa', icon: '🔄', name: 'a o à: dominado', desc: 'Acertar 12 ejercicios de a / à.', test: function (d) { return tagOk(d, ['a-a']) >= 12; } },
+    { id: 'preps', icon: '📍', name: 'Sé dónde está', desc: 'Acertar 25 ejercicios de preposiciones.', test: function (d) { return tagOk(d, PC.vocab.ids.concat(['contraction'])) >= 25; } },
+    { id: 'avoir', icon: '🎵', name: 'Reina de avoir', desc: 'Acertar 25 ejercicios de avoir.', test: function (d) { return tagOk(d, ['avoir', 'negation', 'questions']) >= 25; } },
+    { id: 'neg', icon: '🥪', name: 'Ne … pas y preguntas', desc: 'Acertar 12 ejercicios de negación o preguntas.', test: function (d) { return tagOk(d, ['negation', 'questions']) >= 12; } },
     { id: 'exam1', icon: '📝', name: 'Primer examen', desc: 'Terminar un simulacro de examen.', test: function (d) { return d.exams.length >= 1; } },
     { id: 'improve', icon: '📈', name: '¡Mejorando!', desc: 'Sacar más nota que la vez anterior en un examen.', test: function (d) { return improvedExam(d); } },
     { id: 'allexams', icon: '🏆', name: 'Lista para el examen', desc: 'Hacer todos los simulacros en modo real.', test: function (d) { var s = {}; d.exams.forEach(function (e) { if (e.mode === 'real') s[e.exam] = 1; }); return Object.keys(s).length >= PC.exams.list.length; } }

@@ -51,7 +51,7 @@
         PC.ui.progressBar(done, list.length, 'Acertados a la primera')));
     });
     main.appendChild(grid);
-    var related = topicId === 'preps' ? ['prepositions', 'contractions', 'villes'] : topicId === 'avoir' ? ['avoir', 'negation', 'questions', 'expressions', 'a-a', 'ont-sont'] : [];
+    var related = topicId === 'preps' ? ['prepositions', 'contractions'] : topicId === 'avoir' ? ['avoir', 'negation', 'questions'] : [];
     if (related.length) {
       main.appendChild(h('p', { style: { marginTop: '1rem' } }, '¿Necesitas repasar la teoría? ',
         related.map(function (id) { var c = PC.grammar.get(id); return h('a', { class: 'btn secondary small', href: '#/grammar/' + id, style: { margin: '4px' } }, c.icon + ' ' + c.title); })));

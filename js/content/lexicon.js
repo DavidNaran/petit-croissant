@@ -42,16 +42,6 @@
     return { id: r[0], fr: r[1], word: word, g: r[2], es: r[3], emoji: r[4] };
   });
 
-  /* ---------- Ciudades y países ---------- */
-  var CITIES = [['Paris', 'París'], ['Madrid', 'Madrid'], ['Londres', 'Londres'], ['Rome', 'Roma'], ['Lisbonne', 'Lisboa'], ['Barcelone', 'Barcelona'], ['Berlin', 'Berlín']];
-  var COUNTRIES = [
-    ['France', 'la France', 'f', 'Francia', '🇫🇷'], ['Espagne', "l'Espagne", 'f', 'España', '🇪🇸'], ['Italie', "l'Italie", 'f', 'Italia', '🇮🇹'],
-    ['Angleterre', "l'Angleterre", 'f', 'Inglaterra', '🏴'], ['Allemagne', "l'Allemagne", 'f', 'Alemania', '🇩🇪'], ['Belgique', 'la Belgique', 'f', 'Bélgica', '🇧🇪'],
-    ['Portugal', 'le Portugal', 'm', 'Portugal', '🇵🇹'], ['Canada', 'le Canada', 'm', 'Canadá', '🇨🇦'], ['Maroc', 'le Maroc', 'm', 'Marruecos', '🇲🇦'],
-    ['Japon', 'le Japon', 'm', 'Japón', '🇯🇵'], ['Brésil', 'le Brésil', 'm', 'Brasil', '🇧🇷'], ['Mexique', 'le Mexique', 'm', 'México', '🇲🇽'],
-    ['États-Unis', 'les États-Unis', 'pl', 'Estados Unidos', '🇺🇸'], ['Pays-Bas', 'les Pays-Bas', 'pl', 'Países Bajos', '🇳🇱']
-  ].map(function (r) { return { name: r[0], fr: r[1], g: r[2], es: r[3], flag: r[4] }; });
-
   /* ---------- Avoir y être ---------- */
   var AVOIR = [
     { subj: 'je', form: 'ai', full: "j'ai", es: 'yo tengo' }, { subj: 'tu', form: 'as', full: 'tu as', es: 'tú tienes' },
@@ -65,7 +55,6 @@
 
   function noun(id) { return NOUNS.filter(function (n) { return n.id === id; })[0]; }
   function prep(id) { return PREPS.filter(function (p) { return p.id === id; })[0]; }
-  function country(name) { return COUNTRIES.filter(function (c) { return c.name === name; })[0]; }
 
   /** "de" + sustantivo con contracción: du lit, de la table, de l'école, des magasins */
   function deN(n) {
@@ -92,15 +81,13 @@
     return p.fr.replace(/ de$/, '') + ' ' + deN(n);
   }
   /** Preposición para un país o ciudad: en France, au Portugal, aux États-Unis, à Paris */
-  function countryPrep(c) { return c.g === 'pl' ? 'aux' : c.g === 'm' ? 'au' : 'en'; }
-  function countryPlace(c) { return countryPrep(c) + ' ' + (c.g === 'pl' ? c.fr.replace(/^les /, '') : c.name); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
   PC.lex = {
-    PREPS: PREPS, NOUNS: NOUNS, CITIES: CITIES, COUNTRIES: COUNTRIES, AVOIR: AVOIR,
+    PREPS: PREPS, NOUNS: NOUNS, AVOIR: AVOIR,
     AVOIR_FORMS: AVOIR_FORMS, ETRE_FORMS: ETRE_FORMS,
-    noun: noun, prep: prep, country: country, deN: deN, aN: aN, deArt: deArt, aArt: aArt,
-    place: place, countryPrep: countryPrep, countryPlace: countryPlace, cap: cap,
+    noun: noun, prep: prep, deN: deN, aN: aN, deArt: deArt, aArt: aArt,
+    place: place, cap: cap,
     /** Frase fija de la escena de cada preposición. */
     sceneSentence: function (id) { var p = prep(id); return 'Le chat est ' + place(p, noun(p.ref)) + '.'; }
   };

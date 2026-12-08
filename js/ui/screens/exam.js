@@ -142,7 +142,7 @@
     else {
       if (gramTags.length) rev.appendChild(h('div', null, h('p', null, 'Gramática:'), h('div', { class: 'btn-row' }, gramTags.map(function (t) { var c = PC.grammar.get(PC.content.GRAMMAR_TAGS[t].card); return h('a', { class: 'btn grammar small', href: '#/grammar/' + c.id }, c.icon + ' ' + c.title); }))));
       if (wordTags.length) rev.appendChild(h('div', null, h('p', null, 'Preposiciones:'), h('div', { class: 'btn-row' }, wordTags.map(function (t) { var v = PC.lex.prep(t); return h('a', { class: 'btn secondary small', href: '#/vocab/' + t, lang: 'fr' }, v.fr); }))));
-      var SEC_TOPIC = { lieu: ['preps', 'Preposiciones'], contr: ['preps', 'Preposiciones'], villes: ['preps', 'Preposiciones'], avoir: ['avoir', 'Avoir'], expr: ['avoir', 'Avoir'], aa: ['avoir', 'Avoir'] };
+      var SEC_TOPIC = { lieu: ['preps', 'Preposiciones'], contr: ['preps', 'Preposiciones'], frase: ['preps', 'Preposiciones'], avoir: ['avoir', 'Avoir'], expr: ['avoir', 'Avoir'], aa: ['avoir', 'Avoir'] };
       var tops = {};
       toReview.forEach(function (sec) { var t = SEC_TOPIC[sec]; if (t) tops[t[0]] = t[1]; });
       if (Object.keys(tops).length) rev.appendChild(h('div', null, h('p', null, 'Partes del examen que conviene practicar:'), h('div', { class: 'btn-row' }, Object.keys(tops).map(function (k) { return h('a', { class: 'btn practice small', href: '#/practice/' + k }, '✏️ ' + tops[k]); }), toReview.indexOf('aa') >= 0 ? h('a', { class: 'btn practice small', href: '#/practice/sentence' }, '🧱 Ordenar frases') : null)));

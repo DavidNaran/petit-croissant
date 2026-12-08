@@ -5,8 +5,8 @@
 
 
   var TOPICS = [
-    { id: 'preps', title: 'Prépositions', sub: 'sur, sous, au, du, en France…', icon: '📍', color: 'vocab', bank: PC.bank.preps },
-    { id: 'avoir', title: 'Le verbe avoir', sub: "j'ai, a / à, ils ont…", icon: '🎵', color: 'grammar', bank: PC.bank.avoir },
+    { id: 'preps', title: 'Prépositions', sub: 'sur, sous, à côté de, au, du…', icon: '📍', color: 'vocab', bank: PC.bank.preps },
+    { id: 'avoir', title: 'Le verbe avoir', sub: "j'ai, tu as, ils ont, a / à…", icon: '🎵', color: 'grammar', bank: PC.bank.avoir },
     { id: 'sentence', title: 'Construir frases', sub: 'Toca las fichas en orden', icon: '🧱', color: 'practice', bank: PC.bank.sentences },
     { id: 'mixed', title: 'Mezcla de todo', sub: 'Parejas, escenas y frases', icon: '🎲', color: 'practice', bank: PC.bank.mixed }
   ];
@@ -18,9 +18,7 @@
   /** Etiquetas → nombre legible y ficha de teoría a la que remiten. */
   var GRAMMAR_TAGS = {};
   L.PREPS.forEach(function (p) { GRAMMAR_TAGS[p.id] = { label: p.fr, card: 'prepositions', prep: true }; });
-  [['contraction', 'Contracciones (au, du…)', 'contractions'], ['villes', 'Ciudades (à)', 'villes'], ['pays', 'Países (en, au, aux)', 'villes'],
-   ['avoir', 'Avoir: conjugación', 'avoir'], ['negation', 'Negación', 'negation'], ['questions', 'Preguntas', 'questions'],
-   ['expressions', 'Expresiones con avoir', 'expressions'], ['a-a', 'a / à', 'a-a'], ['ont-sont', 'ils ont / ils sont', 'ont-sont'],
+  [['contraction', 'Contracciones (au, du…)', 'contractions'], ['avoir', 'Avoir: conjugación', 'avoir'], ['negation', 'Negación', 'negation'], ['questions', 'Preguntas', 'questions'],
    ['order', 'Orden de las palabras', null]].forEach(function (r) { GRAMMAR_TAGS[r[0]] = { label: r[1], card: r[2] }; });
 
   var byId = {};

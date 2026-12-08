@@ -13,7 +13,7 @@
   var MAX_ATTEMPTS = 3;
   var PAUSE_EVERY = 9 * 60;   // s de tiempo activo
   var IDLE_MS = 50 * 1000;
-  var AVOIR_TAGS = ['avoir', 'negation', 'questions', 'ont-sont', 'a-a', 'expressions'];
+  var AVOIR_TAGS = ['avoir', 'negation', 'questions'];
   var STRETCH = [
     'Levántate y estira los brazos hacia arriba 20 segundos 🙆',
     'Gira los hombros hacia atrás cinco veces 🔄',

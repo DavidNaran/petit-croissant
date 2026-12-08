@@ -125,14 +125,13 @@
     ok(P.length >= 80, 'preposiciones: ' + P.length + ' ejercicios (mín. 80)');
     ok(tagged(P, 'contraction').length >= 20, 'contracciones: ' + tagged(P, 'contraction').length + ' (mín. 20)');
     ok(A.length >= 60, 'avoir: ' + A.length + ' ejercicios (mín. 60)');
-    ok(tagged(A, 'a-a').length >= 15, 'a / à: ' + tagged(A, 'a-a').length + ' (mín. 15)');
-    ok(tagged(A, 'ont-sont').length >= 10, 'ont / sont: ' + tagged(A, 'ont-sont').length + ' (mín. 10)');
+    ['expressions', 'a-a', 'ont-sont', 'villes', 'pays'].forEach(function (t) { eq(PC.content.notebook().concat(PC.exams.list.reduce(function (a, e) { return a.concat(e.list); }, [])).filter(function (x) { return (x.tags || []).indexOf(t) >= 0; }).length, 0, 'sin ejercicios fuera de temario: ' + t); });
     eq(PC.bank.sentences.length, 30, '30 de construir frases');
     eq(PC.bank.mixed.length, 30, '30 mixtos');
     PC.content.TOPICS.forEach(function (t) {
       [1, 2].forEach(function (l) { ok(t.bank.some(function (x) { return x.level === l; }), t.title + ': tiene nivel ' + l); });
     });
-    eq(PC.grammar.list.length, 9, '9 fichas de gramática');
+    eq(PC.grammar.list.length, 5, '5 fichas de gramática');
     PC.grammar.list.forEach(function (c) {
       eq(c.checks.length, 3, c.id + ': 3 preguntas «¿Lo has pillado?»');
       c.checks.forEach(function (q, i) { ok(q.options.indexOf(q.answer) >= 0, c.id + ': check ' + (i + 1) + ' tiene su respuesta entre las opciones'); });

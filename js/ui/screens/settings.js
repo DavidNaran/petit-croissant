@@ -29,7 +29,7 @@
     main.appendChild(PC.ui.pageHead('⚙️ Ajustes', '#/home'));
     main.appendChild(h('div', { class: 'preview-box', style: { marginBottom: '14px' } },
       h('p', { style: { fontWeight: 700 } }, 'Vista previa'),
-      h('p', { lang: 'fr' }, 'Le chat est sous la table. J’ai onze ans.'),
+      h('p', { lang: 'fr' }, 'Le chat est sous la table. J’ai un chien.'),
       h('p', null, 'El gato está debajo de la mesa. Tengo once años.')));
 
     var fontRow = h('div', { class: 'choice-row' });

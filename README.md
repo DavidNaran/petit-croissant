@@ -1,6 +1,6 @@
 # Petit Croissant · Français 6.º de Primaria
 
-App web para preparar el examen de francés de 6.º de Primaria: **preposiciones de lugar** (con contracciones y ciudades/países) y el **verbo avoir** (conjugación, elisión, negación, preguntas, expresiones, a/à, ont/sont).
+App web para preparar el examen de francés de 6.º de Primaria: **preposiciones de lugar** (con contracciones au/du/des) y el **verbo avoir** en presente (todas las personas, negación e interrogación).
 
 Pensada para una alumna con dislexia y dificultades de atención: letra Verdana grande, sin cursivas, una idea por pantalla, audio en todo, sesiones cortas guiadas por **Coco** (un cruasán con lazo rosa), modo concentración y corrección que separa la ortografía de la comprensión.
 
@@ -18,7 +18,7 @@ Funciona sin conexión (PWA), sin cuentas y sin enviar datos a ningún sitio: to
 |---|---|
 | Sesión con Coco | Bloque principal (el siguiente paso del camino) → repaso rápido → cierre con un dulce para la vitrina. Duración 6, 10 o 15 min. |
 | Fichas | 12 preposiciones, cada una con **siempre la misma escena**, audio normal y lento, frase de ejemplo y «Escucha y repite». |
-| Gramática | 10 fichas en 4 pasos (explicación, ejemplos, errores y truco, práctica) con un «¿Lo has pillado?» en cada paso. |
+| Gramática | 5 fichas en 4 pasos (explicación, ejemplos, errores y truco, práctica) con un «¿Lo has pillado?» en cada paso. |
 | Cuaderno | ≈ 210 ejercicios en 3 niveles: preposiciones, avoir, construir frases y mezcla. |
 | Exámenes | 5 simulacros de 20 preguntas en 6 partes, en modo entrenamiento o real (sin reloj, en dos partes con descanso). |
 | Progreso | Vitrina de dulces, preposiciones dominadas, gramática e insignias. |
@@ -30,7 +30,7 @@ Funciona sin conexión (PWA), sin cuentas y sin enviar datos a ningún sitio: to
 - Acento olvidado: se acepta con nota, **salvo** cuando cambia el significado (*a/à, ou/où, la/là*).
 - *je ai, à le, à les, de le, de les, ne a…*: error gramatical con el motivo.
 - 1-2 letras mal en una palabra conocida = ortografía (medio punto y se marca la letra); mensajes específicos para b/d, p/q, n/u, m/n.
-- Otra forma de avoir/être u otra preposición = gramática. Algo muy distinto = no la recuerda todavía.
+- Otra forma de avoir u otra preposición = gramática. Algo muy distinto = no la recuerda todavía.
 
 ### Dominio («preposición dominada»)
 

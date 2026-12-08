@@ -77,16 +77,16 @@
         ['Le chat est près de la fenêtre.', 'El gato está cerca de la ventana.'],
         ["La boulangerie est en face de l'école.", 'La panadería está enfrente del colegio.'],
         ['La maison est loin des magasins.', 'La casa está lejos de las tiendas.'],
-        ['Je vais au parc.', 'Voy al parque.']
+        ['Le chien est au parc.', 'El perro está en el parque.']
       ],
       solved: [
         { q: 'Le sac est à côté ___ lit. (le lit)', a: 'du', why: 'de + le = du.' },
-        { q: 'Je vais ___ piscine. (la piscine)', a: 'à la', why: 'Femenino: à la, sin contracción.' },
+        { q: 'Mon frère est ___ piscine. (la piscine)', a: 'à la', why: 'Femenino: à la, sin contracción.' },
         { q: 'La maison est loin ___ magasins. (les magasins)', a: 'des', why: 'de + les = des.' }
       ],
       mistakes: [
         { wrong: 'Le sac est à côté de le lit.', right: 'Le sac est à côté du lit.', why: 'de + le se convierte en du.' },
-        { wrong: 'Je vais à le parc.', right: 'Je vais au parc.', why: 'à + le se convierte en au.' },
+        { wrong: 'Le chien est à le parc.', right: 'Le chien est au parc.', why: 'à + le se convierte en au.' },
         { wrong: 'La maison est loin de les magasins.', right: 'La maison est loin des magasins.', why: 'de + les se convierte en des.' }
       ],
       trick: { icon: '🧲', text: 'le y les son imanes: se pegan a «à» y a «de». la y l\' no se pegan nunca.' },
@@ -97,58 +97,12 @@
       ],
       practice: [
         ch('Le sac est à côté ___ lit. (le lit)', ['du', 'de la'], 'du', 'de + le = du.', '¿le o la?', { tags: ['contraction'] }),
-        ch('Je vais ___ parc. (le parc)', ['au', 'à la'], 'au', 'à + le = au.', 'le parc es masculino.', { tags: ['contraction'] }),
+        ch('Le chien est ___ parc. (le parc)', ['au', 'à la'], 'au', 'à + le = au.', 'le parc es masculino.', { tags: ['contraction'] }),
         ch('Le chat est près ___ fenêtre. (la fenêtre)', ['de la', 'du'], 'de la', 'Femenino: de la.', 'la fenêtre es femenino.', { tags: ['contraction'] }),
         ch("La boulangerie est en face ___ école. (l'école)", ["de l'", 'du'], "de l'", "Vocal: de l'.", 'école empieza por vocal.', { tags: ['contraction'] }),
-        tf('Je vais à le cinéma.', false, 'à + le = au: Je vais au cinéma.', '¿Se juntan à y le?')
+        tf('Mon frère est à le cinéma.', false, 'à + le = au: Mon frère est au cinéma.', '¿Se juntan à y le?')
       ]
     },
-    {
-      id: 'villes', title: 'Villes et pays', icon: '🌍', group: 'preps', tag: 'pays',
-      short: 'à Paris · en France · au Portugal',
-      explain: [
-        'Ciudades: siempre <b>à</b> → à Paris, à Madrid.',
-        'Países femeninos (casi todos los que acaban en -e): <b>en</b> → en France, en Espagne.',
-        'Países masculinos: ' + K('au') + ' → au Portugal. Países en plural: ' + K('aux') + ' → aux États-Unis.'
-      ],
-      scheme: [
-        [{ t: 'ciudad', k: 'other', s: 'Paris' }, { t: '→', k: 'arrow' }, { t: 'à', k: 'prep', s: 'à Paris' }],
-        [{ t: 'la France', k: 'other', s: 'femenino' }, { t: '→', k: 'arrow' }, { t: 'en', k: 'prep', s: 'en France' }],
-        [{ t: 'le Portugal', k: 'other', s: 'masculino' }, { t: '→', k: 'arrow' }, { t: K('au'), k: 'contr', s: 'au Portugal' }],
-        [{ t: 'les États-Unis', k: 'other', s: 'plural' }, { t: '→', k: 'arrow' }, { t: K('aux'), k: 'contr', s: 'aux États-Unis' }]
-      ],
-      examples: [
-        ["J'habite à Madrid.", 'Vivo en Madrid.'],
-        ['Je vais en France.', 'Voy a Francia.'],
-        ['Mon oncle habite au Canada.', 'Mi tío vive en Canadá.'],
-        ['Elle va aux États-Unis.', 'Ella va a Estados Unidos.'],
-        ['Nous allons à Paris, en France.', 'Vamos a París, en Francia.']
-      ],
-      solved: [
-        { q: "J'habite ___ Londres.", a: 'à', why: 'Londres es una ciudad → à.' },
-        { q: 'Je vais ___ Italie.', a: 'en', why: "l'Italie es femenino → en." },
-        { q: 'Il va ___ Japon.', a: 'au', why: 'le Japon es masculino → au.' }
-      ],
-      mistakes: [
-        { wrong: 'Je vais à France.', right: 'Je vais en France.', why: 'País femenino → en.' },
-        { wrong: "J'habite en Paris.", right: "J'habite à Paris.", why: 'Ciudad → à.' },
-        { wrong: 'Il va à le Portugal.', right: 'Il va au Portugal.', why: 'à + le = au.' }
-      ],
-      trick: { icon: '🌍', text: 'Ciudad → à. País en -e → en. País masculino → au. Plural → aux. (Ojo: le Mexique acaba en -e pero es masculino → au Mexique.)' },
-      checks: [
-        chk('Paris es una ciudad →', ['à Paris', 'en Paris'], 'à Paris', 'Ciudad → à.'),
-        chk('la France →', ['en France', 'au France'], 'en France', 'Femenino → en.'),
-        chk('le Canada →', ['au Canada', 'en Canada'], 'au Canada', 'Masculino → au.')
-      ],
-      practice: [
-        ch("J'habite ___ Madrid.", ['à', 'en'], 'à', 'Ciudad → à.', '¿Ciudad o país?', { tags: ['villes'] }),
-        ch('Je vais ___ Espagne.', ['en', 'au'], 'en', "l'Espagne es femenino → en.", 'Acaba en -e.', { tags: ['pays'] }),
-        ch('Il habite ___ Portugal.', ['au', 'en'], 'au', 'le Portugal es masculino → au.', 'le Portugal', { tags: ['pays'] }),
-        ch('Elle va ___ États-Unis.', ['aux', 'au'], 'aux', 'Plural → aux.', 'les États-Unis', { tags: ['pays'] }),
-        tf("J'habite en Paris.", false, "Ciudad → à: J'habite à Paris.", '¿Paris es ciudad o país?')
-      ]
-    },
-
     /* ===================== AVOIR ===================== */
     {
       id: 'avoir', title: 'Avoir au présent', icon: '🎵', group: 'avoir', tag: 'avoir', table: true,
@@ -162,10 +116,11 @@
       examples: [
         ["J'ai un chat.", 'Tengo un gato.'],
         ['Tu as un sac.', 'Tienes una mochila.'],
-        ['Elle a douze ans.', 'Ella tiene doce años.'],
+        ['Elle a un vélo.', 'Ella tiene una bici.'],
         ['Nous avons une maison.', 'Tenemos una casa.'],
         ['Vous avez un chien.', 'Tenéis un perro.'],
-        ['Ils ont deux livres.', 'Ellos tienen dos libros.']
+        ['Ils ont deux livres.', 'Ellos tienen dos libros.'],
+        ['On a une maison.', 'Tenemos una casa (on = nosotros, informal).']
       ],
       solved: [
         { q: 'Nous ___ un jardin.', a: 'avons', why: 'nous → avons (termina en -ons).' },
@@ -267,131 +222,6 @@
         ch("Est-ce ___ elle a un sac ?", ["qu'", 'que'], "qu'", "Delante de vocal: qu'.", 'elle empieza por vocal.', { tags: ['questions'] }),
         ch('As-tu un livre ? =', ['¿Tienes un libro?', 'Tengo un libro.'], '¿Tienes un libro?', 'As-tu… ? es una pregunta con tu (inversión): ¿tienes…?', 'tu = tú. Y termina en «?».', { tags: ['questions'] }),
         tf('Est-ce que tu as un chat ?', true, 'Bien: Est-ce que + tu as + un chat ?', 'Revisa la puerta y el verbo.')
-      ]
-    },
-    {
-      id: 'expressions', title: 'Expressions avec avoir', icon: '🍽️', group: 'avoir', tag: 'expressions',
-      short: "J'ai faim, j'ai onze ans…",
-      explain: [
-        'En francés se usa <b>avoir</b> donde en español decimos «tener» (y a veces «estar»).',
-        "J'ai faim = tengo hambre · J'ai froid = tengo frío.",
-        "La edad también: J'ai <b>onze ans</b> = tengo once años."
-      ],
-      scheme: [
-        [{ t: 'avoir faim', k: 'verb', s: 'tener hambre' }, { t: 'avoir soif', k: 'verb', s: 'tener sed' }, { t: 'avoir chaud', k: 'verb', s: 'tener calor' }, { t: 'avoir froid', k: 'verb', s: 'tener frío' }],
-        [{ t: 'avoir peur', k: 'verb', s: 'tener miedo' }, { t: 'avoir sommeil', k: 'verb', s: 'tener sueño' }, { t: 'avoir raison', k: 'verb', s: 'tener razón' }],
-        [{ t: 'avoir … ans', k: 'verb', s: 'tener … años' }, { t: 'avoir besoin de', k: 'verb', s: 'necesitar' }, { t: 'avoir mal à', k: 'verb', s: 'doler' }]
-      ],
-      examples: [
-        ["J'ai onze ans.", 'Tengo once años.'],
-        ['Il a soif.', 'Él tiene sed.'],
-        ['Nous avons froid.', 'Tenemos frío.'],
-        ['Elle a peur du chien.', 'Ella tiene miedo del perro.'],
-        ["J'ai mal à la tête.", 'Me duele la cabeza.'],
-        ["J'ai besoin de mon sac.", 'Necesito mi mochila.']
-      ],
-      solved: [
-        { q: "J'ai ___ : je veux de l'eau.", a: 'soif', why: 'Quiero agua → tengo sed → soif.' },
-        { q: 'Elle a douze ___.', a: 'ans', why: 'La edad: avoir … ans.' },
-        { q: 'Tu as ___ : tu veux dormir.', a: 'sommeil', why: 'Quieres dormir → tienes sueño → sommeil.' }
-      ],
-      mistakes: [
-        { wrong: 'Je suis onze ans.', right: "J'ai onze ans.", why: 'La edad va con avoir.' },
-        { wrong: 'Je suis faim.', right: "J'ai faim.", why: 'El hambre se tiene: avoir faim.' },
-        { wrong: "J'ai mal à le ventre.", right: "J'ai mal au ventre.", why: 'à + le = au.' }
-      ],
-      trick: { icon: '🍽️', text: 'Hambre, sed, frío, calor, miedo, sueño y años: en francés se TIENEN, con avoir.' },
-      checks: [
-        chk("J'ai faim =", ['Tengo hambre.', 'Tengo frío.'], 'Tengo hambre.', 'faim = hambre.'),
-        chk('Tengo once años =', ["J'ai onze ans.", 'Je suis onze ans.'], "J'ai onze ans.", 'Edad → avoir.'),
-        chk('avoir peur =', ['tener miedo', 'tener sueño'], 'tener miedo', 'peur = miedo.')
-      ],
-      practice: [
-        ch("J'ai ___ : je veux manger.", ['faim', 'froid'], 'faim', 'Quiero comer → tengo hambre → faim.', 'manger = comer.', { tags: ['expressions'] }),
-        ch('Il a ___ : il veut de l\'eau.', ['soif', 'peur'], 'soif', 'Quiere agua → sed → soif.', "l'eau = el agua.", { tags: ['expressions'] }),
-        ch('Tengo doce años =', ["J'ai douze ans.", 'Je suis douze ans.'], "J'ai douze ans.", 'La edad va con avoir.', 'Edad → avoir.', { tags: ['expressions'] }),
-        ch('Elle a peur =', ['Ella tiene miedo.', 'Ella tiene sueño.'], 'Ella tiene miedo.', 'peur = miedo.', 'peur…', { tags: ['expressions'] }),
-        tf('Je suis froid.', false, "El frío se tiene: J'ai froid.", '¿Frío con être o con avoir?')
-      ]
-    },
-    {
-      id: 'a-a', title: 'a ou à ?', icon: '🔄', group: 'avoir', tag: 'a-a',
-      short: 'il a (tiene) · à Paris (a / en)',
-      explain: [
-        '<b>a</b> sin acento = verbo avoir: il a = él tiene.',
-        '<b>à</b> con acento = a / en (lugar): à Paris, à côté de.',
-        'Truco: si puedes cambiarlo por <b>avait</b> (tenía), es <b>a</b> sin acento.'
-      ],
-      scheme: [[{ t: 'il a', k: 'verb', s: 'él tiene → avait ✔' }], [{ t: 'à', k: 'prep', s: 'a / en → avait ✘' }]],
-      examples: [
-        ['Il a un chien.', 'Él tiene un perro.'],
-        ['Je vais à Paris.', 'Voy a París.'],
-        ['Elle a onze ans.', 'Ella tiene once años.'],
-        ['Le sac est à côté du lit.', 'La mochila está al lado de la cama.'],
-        ['Il a mal à la tête.', 'A él le duele la cabeza.']
-      ],
-      solved: [
-        { q: 'Elle ___ un chat.', a: 'a', why: '«Elle avait un chat» funciona → a.' },
-        { q: 'Je vais ___ la piscine.', a: 'à', why: '«Je vais avait la piscine» no funciona → à.' },
-        { q: 'Il ___ faim.', a: 'a', why: '«Il avait faim» funciona → a.' }
-      ],
-      mistakes: [
-        { wrong: 'Il à un chien.', right: 'Il a un chien.', why: 'Es el verbo tener → a sin acento.' },
-        { wrong: 'Je vais a Paris.', right: 'Je vais à Paris.', why: 'Es «a» de lugar → à con acento.' },
-        { wrong: 'Le chat est a côté du lit.', right: 'Le chat est à côté du lit.', why: 'à côté de lleva acento.' }
-      ],
-      trick: { icon: '🔄', text: '¿Puedes decir «il avait un chien»? Sí → a. ¿«Je vais avait Paris»? No → à.' },
-      checks: [
-        chk('Il ___ un chat. (tiene)', ['a', 'à'], 'a', 'Il avait un chat ✔ → a.'),
-        chk('Je vais ___ Paris.', ['à', 'a'], 'à', 'Je vais avait Paris ✘ → à.'),
-        chk('Si se puede cambiar por avait…', ['es a, sin acento', 'es à, con acento'], 'es a, sin acento', 'Es el verbo tener.')
-      ],
-      practice: [
-        ch('Il ___ un chien.', ['a', 'à'], 'a', 'Il avait un chien ✔ → a.', '¿Puedes decir avait?', { tags: ['a-a'] }),
-        ch('Je vais ___ Madrid.', ['à', 'a'], 'à', 'Je vais avait Madrid ✘ → à.', '¿Puedes decir avait?', { tags: ['a-a'] }),
-        ch('Elle ___ douze ans.', ['a', 'à'], 'a', 'Elle avait douze ans ✔ → a.', 'La edad va con avoir.', { tags: ['a-a'] }),
-        ch('Le sac est ___ côté du lit.', ['à', 'a'], 'à', 'à côté de lleva acento.', 'Es un lugar.', { tags: ['a-a'] }),
-        tf('Il à faim.', false, 'Il avait faim ✔ → a: Il a faim.', '¿Puedes decir avait?')
-      ]
-    },
-    {
-      id: 'ont-sont', title: 'ils ont / ils sont', icon: '🐝', group: 'avoir', tag: 'ont-sont', liaison: true,
-      short: 'tienen / son, están',
-      explain: [
-        '<b>ils ont</b> = tienen (avoir). Suena «il-<b>z</b>-on»: la s se une a la o y suena como una z.',
-        '<b>ils sont</b> = son / están (être). Suena «il-<b>s</b>-on», con s fuerte.',
-        'Piensa en el significado: ¿tienen algo? → ont. ¿Son o están? → sont.'
-      ],
-      scheme: [[{ t: 'ils‿ont', k: 'verb', s: 'tienen · «il-z-on»' }], [{ t: 'ils sont', k: 'other', s: 'son / están · «il-s-on»' }]],
-      examples: [
-        ['Ils ont un chat.', 'Ellos tienen un gato.'],
-        ['Ils sont dans le jardin.', 'Ellos están en el jardín.'],
-        ['Elles ont onze ans.', 'Ellas tienen once años.'],
-        ['Elles sont à Paris.', 'Ellas están en París.'],
-        ['Ils ont faim.', 'Ellos tienen hambre.']
-      ],
-      solved: [
-        { q: 'Ils ___ deux chiens. (tienen)', a: 'ont', why: 'Tienen → avoir → ont.' },
-        { q: 'Elles ___ dans la maison. (están)', a: 'sont', why: 'Están → être → sont.' },
-        { q: 'Ils ___ froid. (tienen frío)', a: 'ont', why: 'El frío se tiene → ont.' }
-      ],
-      mistakes: [
-        { wrong: 'Ils sont un chien.', right: 'Ils ont un chien.', why: 'Tienen → ont.' },
-        { wrong: 'Ils ont dans la maison.', right: 'Ils sont dans la maison.', why: 'Están → sont.' },
-        { wrong: 'Ils on un chat.', right: 'Ils ont un chat.', why: 'on (sin t) es otra palabra; tienen = ont.' }
-      ],
-      trick: { icon: '🐝', text: 'ils ont zumba como una abeja (zzz): ¡tienen! ils sont silba (sss): ¡son o están!' },
-      checks: [
-        chk('Ils ___ un chat. (tienen)', ['ont', 'sont'], 'ont', 'Tienen → ont.'),
-        chk('Ils ___ à Paris. (están)', ['sont', 'ont'], 'sont', 'Están → sont.'),
-        chk('«il-z-on» es…', ['ils ont', 'ils sont'], 'ils ont', 'La z de la abeja: ils ont.')
-      ],
-      practice: [
-        ch('Ils ___ un chien. (tienen)', ['ont', 'sont'], 'ont', 'Tienen → ont.', '¿Tienen o están?', { tags: ['ont-sont'] }),
-        ch('Elles ___ dans le parc. (están)', ['sont', 'ont'], 'sont', 'Están → sont.', '¿Tienen o están?', { tags: ['ont-sont'] }),
-        ch('Ils ___ faim.', ['ont', 'sont'], 'ont', 'El hambre se tiene → ont.', 'avoir faim', { tags: ['ont-sont', 'expressions'] }),
-        tf('Ils sont un sac.', false, 'Tienen → Ils ont un sac.', '¿Tienen o son?'),
-        tf('Elles sont à Madrid.', true, 'Bien: están → sont.', '¿Tienen o están?')
       ]
     }
   ];

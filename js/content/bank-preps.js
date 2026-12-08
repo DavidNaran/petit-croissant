@@ -1,4 +1,4 @@
-/* bank-preps.js — Cuaderno: prepositions de lieu, contracciones y villes et pays (≈80).
+/* bank-preps.js — Cuaderno: prepositions de lieu y contracciones (du/de la/de l'/des, au/à la/à l'/aux) (≈80).
    Nivel 1 Aprendo: elegir (2-3 opciones), sin pares que se parecen a la vista (sur/sous, dans/devant, au/aux, du/des).
    Nivel 2 Practico: escribir con banco de palabras; ya se comparan sur/sous.
    Nivel 3 Domino: escribir sin ayuda; hasta 4 opciones. */
@@ -49,10 +49,10 @@
     add({ level: 1, type: 'choice', prompt: 'Le sac est ' + head + ' ___ ' + nn.word + '. (' + nn.fr + ')', options: r[2], answer: art,
       explain: 'Le sac est ' + L.place(p, nn) + '. ' + (nn.g === 'm' ? 'de + le = du.' : 'Femenino: de la.'), hint: '¿' + nn.fr.split(' ')[0] + '? Masculino o femenino…', tags: ['contraction'] });
   });
-  [['parc', ['au', 'à la']], ['piscine', ['à la', 'au']]].forEach(function (r) {
+  [['parc', ['au', 'à la'], 'Le chien est'], ['piscine', ['à la', 'au'], 'Tom est']].forEach(function (r) {
     var nn = L.noun(r[0]);
-    add({ level: 1, type: 'choice', prompt: 'Je vais ___ ' + nn.word + '. (' + nn.fr + ')', options: r[1], answer: L.aArt(nn),
-      explain: 'Je vais ' + L.aN(nn) + '. ' + (nn.g === 'm' ? 'à + le = au.' : 'Femenino: à la.'), hint: nn.fr, tags: ['contraction'] });
+    add({ level: 1, type: 'choice', prompt: r[2] + ' ___ ' + nn.word + '. (' + nn.fr + ')', options: r[1], answer: L.aArt(nn),
+      explain: r[2] + ' ' + L.aN(nn) + '. ' + (nn.g === 'm' ? 'à + le = au.' : 'Femenino: à la.'), hint: nn.fr, tags: ['contraction'] });
   });
 
   /* ---------- Nivel 2 · Escena + escribir con banco (comparaciones) ---------- */
@@ -75,19 +75,30 @@
     add({ level: 2, type: 'gap', prompt: L.cap(who.fr) + ' est ' + head + ' ___ ' + (nn.g === 'v' ? nn.word : nn.fr.replace(/^(le|la|les) /, '')) + '. (' + nn.fr + ')', bank: bank, answer: L.deArt(nn),
       explain: L.cap(who.fr) + ' est ' + L.place(p, nn) + '.', hint: { m: 'Masculino: de + le…', f: 'Femenino: de la.', v: 'Empieza por vocal…', pl: 'Plural: de + les…' }[nn.g], tags: ['contraction'] });
   });
-  [['parc', 'Je vais'], ['ecole', 'Nous allons'], ['magasins', 'Elle va'], ['cinema', 'Ils vont']].forEach(function (r) {
+  [['parc', 'Le chien est'], ['ecole', 'Ma sœur est'], ['magasins', 'Papa est'], ['cinema', 'Tom est']].forEach(function (r) {
     var nn = L.noun(r[0]);
     add({ level: 2, type: 'gap', prompt: r[1] + ' ___ ' + (nn.g === 'v' ? nn.word : nn.fr.replace(/^(le|la|les) /, '')) + '. (' + nn.fr + ')', bank: ['au', 'aux', 'à la', "à l'"], answer: L.aArt(nn),
       explain: r[1] + ' ' + L.aN(nn) + '.', hint: { m: 'Masculino: à + le…', f: 'Femenino: à la.', v: 'Empieza por vocal…', pl: 'Plural: à + les…' }[nn.g], tags: ['contraction'] });
   });
 
-  /* ---------- Nivel 2 · Villes et pays ---------- */
-  [['Paris', null], ['France', 'f'], ['Portugal', 'm'], ['Espagne', 'f'], ['États-Unis', 'pl'], ['Canada', 'm'], ['Londres', null], ['Italie', 'f']].forEach(function (r) {
-    var c = r[1] ? L.country(r[0]) : null;
-    var ans = c ? L.countryPrep(c) : 'à';
-    var name = c ? (c.g === 'pl' ? c.fr.replace(/^les /, '') : c.name) : r[0];
-    add({ level: 2, type: 'choice', prompt: "J'habite ___ " + name + '.', options: c ? (c.g === 'pl' ? ['aux', 'en', 'à'] : ['en', 'au', 'à']) : ['à', 'en', 'au'], answer: ans,
-      explain: c ? c.fr + ' → ' + L.countryPlace(c) + '.' : r[0] + ' es una ciudad → à ' + r[0] + '.', hint: c ? 'Es un país: ' + c.fr + '.' : 'Es una ciudad.', tags: [c ? 'pays' : 'villes'] });
+  /* ---------- Nivel 2 · Contracciones: elegir (au/à la/à l'/aux y du/de la/de l'/des) ---------- */
+  var A_SET = ['au', 'à la', "à l'", 'aux'], DE_SET = ['du', 'de la', "de l'", 'des'];
+  /** Opciones: la respuesta + las dos siguientes del mismo grupo (sin repetir). */
+  function contrOpts(set, ans) { var i = set.indexOf(ans); return [ans, set[(i + 1) % 4], set[(i + 2) % 4]]; }
+  function nounTail(nn) { return nn.g === 'v' ? nn.word : nn.fr.replace(/^(le|la|les) /, ''); }
+  // [quién, preposición (null = à + lugar), sustantivo]
+  [['Le chien', null, 'jardin'], ['Léa', null, 'place'], ['Mon grand-père', null, 'hopital'],
+   ['La lampe', 'droite', 'armoire'], ['Le sac', 'gauche', 'chaise'], ['Le chat', 'en-face', 'canape'],
+   ['Le chien', 'pres', 'arbres'], ['Le cinéma', 'loin', 'ecole']].forEach(function (r) {
+    var nn = L.noun(r[2]);
+    if (!r[1]) {
+      add({ level: 2, type: 'choice', prompt: r[0] + ' est ___ ' + nounTail(nn) + '. (' + nn.fr + ')', options: contrOpts(A_SET, L.aArt(nn)), answer: L.aArt(nn),
+        explain: r[0] + ' est ' + L.aN(nn) + '.', hint: { m: 'Masculino: à + le…', f: 'Femenino: à la.', v: 'Empieza por vocal…', pl: 'Plural: à + les…' }[nn.g], tags: ['contraction'] });
+      return;
+    }
+    var p = L.prep(r[1]), head = p.fr.replace(/ de$/, '');
+    add({ level: 2, type: 'choice', prompt: r[0] + ' est ' + head + ' ___ ' + nounTail(nn) + '. (' + nn.fr + ')', options: contrOpts(DE_SET, L.deArt(nn)), answer: L.deArt(nn),
+      explain: r[0] + ' est ' + L.place(p, nn) + '.', hint: { m: 'Masculino: de + le…', f: 'Femenino: de la.', v: 'Empieza por vocal…', pl: 'Plural: de + les…' }[nn.g], tags: ['contraction', p.id] });
   });
 
   /* ---------- Nivel 3 · Escribir sin ayuda ---------- */
@@ -107,12 +118,18 @@
     add({ level: 3, type: 'gap', prompt: L.cap(who.fr) + ' est ' + head + ' ___ ' + (nn.g === 'v' ? nn.word : nn.fr.replace(/^(le|la|les) /, '')) + '. (' + nn.fr + ')', answer: L.deArt(nn),
       explain: L.cap(who.fr) + ' est ' + L.place(p, nn) + '.', hint: { m: 'de + le = ?', f: 'Femenino.', v: 'Empieza por vocal.', pl: 'de + les = ?' }[nn.g], tags: ['contraction'] });
   });
-  [['Japon', 'm'], ['Allemagne', 'f'], ['Pays-Bas', 'pl'], ['Rome', null], ['Mexique', 'm'], ['Belgique', 'f']].forEach(function (r) {
-    var c = r[1] ? L.country(r[0]) : null;
-    var name = c ? (c.g === 'pl' ? c.fr.replace(/^les /, '') : c.name) : r[0];
-    add({ level: 3, type: 'gap', prompt: 'Mon amie habite ___ ' + name + '.', answer: c ? L.countryPrep(c) : 'à',
-      explain: c ? c.fr + ' → ' + L.countryPlace(c) + '.' + (r[0] === 'Mexique' ? ' (Ojo: acaba en -e pero es masculino.)' : '') : 'Ciudad → à ' + r[0] + '.',
-      hint: c ? 'País: ' + c.fr + '.' : 'Es una ciudad.', tags: [c ? 'pays' : 'villes'], strictAccent: !c });
+  // [quién, preposición (null = à + lugar), sustantivo]
+  [['Léa', null, 'ecole'], ['Papa', null, 'magasins'], ['Le chat', null, 'jardin'],
+   ['Le chien', 'gauche', 'canape'], ['La lampe', 'droite', 'armoire'], ['Le vélo', 'pres', 'maison']].forEach(function (r) {
+    var nn = L.noun(r[2]);
+    if (!r[1]) {
+      add({ level: 3, type: 'gap', prompt: r[0] + ' est ___ ' + nounTail(nn) + '. (' + nn.fr + ')', answer: L.aArt(nn),
+        explain: r[0] + ' est ' + L.aN(nn) + '.', hint: { m: 'à + le = ?', f: 'Femenino.', v: 'Empieza por vocal.', pl: 'à + les = ?' }[nn.g], tags: ['contraction'], strictAccent: true });
+      return;
+    }
+    var p = L.prep(r[1]), head = p.fr.replace(/ de$/, '');
+    add({ level: 3, type: 'gap', prompt: r[0] + ' est ' + head + ' ___ ' + nounTail(nn) + '. (' + nn.fr + ')', answer: L.deArt(nn),
+      explain: r[0] + ' est ' + L.place(p, nn) + '.', hint: { m: 'de + le = ?', f: 'Femenino.', v: 'Empieza por vocal.', pl: 'de + les = ?' }[nn.g], tags: ['contraction', p.id] });
   });
   add({ level: 3, type: 'choice', prompt: '¿Cuál está bien?', options: ['Le chat est à côté du lit.', 'Le chat est à côté de le lit.', 'Le chat est à côté le lit.', 'Le chat est à côté de lit.'], answer: 'Le chat est à côté du lit.',
     explain: 'de + le = du: à côté du lit.', hint: 'de + le se juntan.', tags: ['contraction', 'a-cote'] });

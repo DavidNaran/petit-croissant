@@ -40,12 +40,6 @@
     if (a === 'ont' && r === 'on') return 'on es un pronombre. El verbo tener con ils / elles es ont, con t al final.';
     if (SUBJ_OF[a] && SUBJ_OF[r]) return '«' + r + '» va con ' + SUBJ_OF[r] + '. Aquí el sujeto es ' + SUBJ_OF[a] + ' → ' + a + '.';
     if (PC.lex.ETRE_FORMS.indexOf(r) >= 0 && SUBJ_OF[a]) return '«' + r + '» es del verbo être (ser / estar). Aquí hace falta avoir (tener) → ' + a + '.';
-    if (has(item, 'pays') || has(item, 'villes')) {
-      if (a === 'en') return 'Los países femeninos (la France, l\'Espagne) llevan en.';
-      if (a === 'au') return 'Los países masculinos (le Portugal, le Canada) llevan au.';
-      if (a === 'aux') return 'Los países en plural (les États-Unis) llevan aux.';
-      if (a === 'à') return 'Con las ciudades se usa siempre à: à Paris, à Madrid.';
-    }
     if (CONTR[a]) return CONTR[a];
     var p = PC.lex.PREPS.filter(function (x) { return N.base(x.fr) === a; })[0];
     if (p) return 'Mira el dibujo: el gato está ' + p.es + ' → ' + p.fr + '.';
